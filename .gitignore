@@ -1,0 +1,35 @@
+# build outputs
+projects/*/frames/
+projects/*/stills/
+projects/*/test_gpu/
+projects/*/work/
+projects/*/out/
+projects/*/node_modules/
+projects/*/package-lock.json
+projects/*/package.json
+projects/*/strip.cjs
+projects/*/frames_log.txt
+
+# node
+node_modules/
+package-lock.json
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# scratch
+reference-frames/
+*.log
+
+# IMPORTANT: keep these so GitHub Actions can render:
+#   - projects/<slug>/web/     (3D engine code)
+#   - projects/<slug>/render.mjs
+#   - projects/<slug>/voice.mp3
+#   - projects/<slug>/script.txt
+#   - projects/<slug>/audio.py
+#   - .github/
+#   - engine/
+#   - templates/
+#   - skill/
