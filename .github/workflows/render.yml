@@ -1,0 +1,199 @@
+name: Render Rick's Clips video
+
+# Trigger manually from the Actions tab → "Render Rick's Clips video" → "Run workflow"
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Project folder name (under projects/)'
+        required: true
+        default: 'bridge'
+      workers:
+        description: 'Parallel workers (1-20). More = faster but 20 is the free matrix limit.'
+        required: true
+        default: '10'
+      crf:
+        description: 'Video quality (17 = high, 23 = balanced, 28 = small)'
+        required: true
+        default: '17'
+
+env:
+  NODE_VERSION: '24'
+  PLAYWRIGHT_VERSION: '1.66.1'
+
+jobs:
+
+  # ========== STAGE 1: split the frame range into N worker chunks ==========
+  split:
+    name: Split work
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      total: ${{ steps.plan.outputs.total }}
+      frames: ${{ steps.plan.outputs.frames }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse story.js for TOTAL
+        id: plan
+        shell: bash
+        working-directory: projects/${{ inputs.slug }}
+        run: |
+          if [ ! -f web/story.js ]; then
+            echo "ERROR: web/story.js not found for slug '${{ inputs.slug }}'"
+            exit 1
+          fi
+          TOTAL=$(grep -oP 'TOTAL\s*=\s*\K\d+' web/story.js | head -1)
+          if [ -z "$TOTAL" ]; then
+            echo "ERROR: Couldn't parse TOTAL from web/story.js"
+            exit 1
+          fi
+          LAST=$((TOTAL - 1))
+          W=${{ inputs.workers }}
+          echo "TOTAL=$TOTAL  LAST=$LAST  WORKERS=$W"
+
+          # split [0..LAST] into W contiguous ranges
+          CHUNK=$(( (TOTAL + W - 1) / W ))
+          MATRIX='{"include":['
+          for ((i=0; i<W; i++)); do
+            A=$((i * CHUNK))
+            B=$((A + CHUNK - 1))
+            if [ $B -gt $LAST ]; then B=$LAST; fi
+            if [ $A -gt $LAST ]; then break; fi
+            SEP=","
+            if [ $i -eq 0 ]; then SEP=""; fi
+            MATRIX="${MATRIX}${SEP}{\"id\":\"w${i}\",\"range\":\"${A}-${B}\"}"
+          done
+          MATRIX="${MATRIX}]}"
+          echo "matrix=$MATRIX" >> $GITHUB_OUTPUT
+          echo "total=$TOTAL" >> $GITHUB_OUTPUT
+          echo "frames=$TOTAL frames across $W workers (~$CHUNK per worker)" >> $GITHUB_OUTPUT
+
+      - name: Plan summary
+        run: |
+          echo "## Render plan" >> $GITHUB_STEP_SUMMARY
+          echo "- Project: **${{ inputs.slug }}**" >> $GITHUB_STEP_SUMMARY
+          echo "- Frames: **${{ steps.plan.outputs.total }}** total" >> $GITHUB_STEP_SUMMARY
+          echo "- Workers: **${{ inputs.workers }}** parallel" >> $GITHUB_STEP_SUMMARY
+          echo "- Expected render time: ~1-3 min" >> $GITHUB_STEP_SUMMARY
+
+  # ========== STAGE 2: render frames in parallel ==========
+  render:
+    name: Render ${{ matrix.id }}
+    needs: split
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.split.outputs.matrix) }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: System deps
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ env.PLAYWRIGHT_VERSION }}-linux
+
+      - name: Install Playwright
+        run: |
+          cd projects/${{ inputs.slug }}
+          npm init -y > /dev/null 2>&1
+          npm install --no-audit --no-fund playwright@${{ env.PLAYWRIGHT_VERSION }}
+          npx playwright install --with-deps chromium
+
+      - name: Render frames ${{ matrix.range }}
+        working-directory: projects/${{ inputs.slug }}
+        run: |
+          mkdir -p frames
+          node render.mjs frames "${{ matrix.range }}"
+          echo "Rendered frames:"
+          ls frames | wc -l
+
+      - name: Upload frames chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.id }}
+          path: projects/${{ inputs.slug }}/frames/*.jpg
+          retention-days: 1
+          if-no-files-found: error
+
+  # ========== STAGE 3: collect, encode MP4, upload final ==========
+  encode:
+    name: Encode MP4
+    needs: [split, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: System deps
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Download all frame chunks
+        uses: actions/download-artifact@v4
+        with:
+          path: projects/${{ inputs.slug }}/frames
+          pattern: frames-*
+          merge-multiple: true
+
+      - name: Encode final MP4
+        working-directory: projects/${{ inputs.slug }}
+        run: |
+          mkdir -p out
+          N=$(ls frames/*.jpg 2>/dev/null | wc -l)
+          echo "Collected $N frames"
+          if [ "$N" -lt 1 ]; then
+            echo "ERROR: no frames found"
+            exit 1
+          fi
+          OUT="out/${{ inputs.slug }}_$(date +%Y%m%d_%H%M%S).mp4"
+          ffmpeg -y -framerate 30 -i frames/f%04d.jpg \
+            -c:v libx264 -crf ${{ inputs.crf }} -preset slow \
+            -pix_fmt yuv420p -movflags +faststart "$OUT"
+
+          # mix voice if present
+          if [ -f voice.mp3 ]; then
+            VOUT="out/${{ inputs.slug }}_with_voice_$(date +%Y%m%d_%H%M%S).mp4"
+            VDUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")
+            ADUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 voice.mp3)
+            echo "video=${VDUR}s  voice=${ADUR}s"
+            if (( $(echo "$ADUR <= $VDUR + 0.5" | bc -l) )); then
+              ffmpeg -y -i "$OUT" -i voice.mp3 -c:v copy -c:a aac -b:a 192k -shortest "$VOUT"
+            else
+              PAD=$(echo "$ADUR - $VDUR + 0.5" | bc -l | awk '{print int($1+1)}')
+              ffmpeg -y -i "$OUT" -i voice.mp3 \
+                -filter_complex "[0:v]tpad=stop_mode=clone:stop_duration=$PAD[v]" \
+                -map "[v]" -map 1:a -c:v libx264 -crf ${{ inputs.crf }} -preset fast \
+                -pix_fmt yuv420p -c:a aac -b:a 192k -shortest "$VOUT"
+            fi
+          fi
+
+          ls -la out/
+
+      - name: Upload final MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.slug }}-final-mp4
+          path: projects/${{ inputs.slug }}/out/*.mp4
+          retention-days: 30
+
+      - name: Summary
+        working-directory: projects/${{ inputs.slug }}
+        run: |
+          echo "## Final MP4(s) ready" >> $GITHUB_STEP_SUMMARY
+          for f in out/*.mp4; do
+            SIZE=$(du -h "$f" | cut -f1)
+            DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+            echo "- \`$(basename $f)\` — ${SIZE}, ${DUR}s" >> $GITHUB_STEP_SUMMARY
+          done
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Download from the **Artifacts** section below." >> $GITHUB_STEP_SUMMARY
