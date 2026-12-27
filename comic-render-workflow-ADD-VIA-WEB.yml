@@ -1,0 +1,87 @@
+name: Comic Print Short render
+
+on:
+  workflow_dispatch:
+    inputs:
+      scene:
+        description: 'Scene folder (under external-repos/comic-print-short/scenes/)'
+        required: true
+        default: 'clock'
+      draft:
+        description: 'Draft mode (half size, 15 fps, fast)'
+        required: true
+        default: 'true'
+        type: choice
+        options: ['true', 'false']
+
+jobs:
+  render:
+    name: Render ${{ inputs.scene }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: external-repos/comic-print-short
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: System deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-pip fonts-dejavu-core
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Cache node_modules
+        uses: actions/cache@v4
+        with:
+          path: external-repos/comic-print-short/engine/node_modules
+          key: cps-node-${{ hashFiles('external-repos/comic-print-short/engine/package.json') }}
+
+      - name: Cache models
+        uses: actions/cache@v4
+        with:
+          path: external-repos/comic-print-short/models/files
+          key: cps-models-${{ inputs.scene }}-v1
+          restore-keys: cps-models-
+
+      - name: Cache puppeteer chrome
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/puppeteer
+          key: cps-chrome-v1
+
+      - name: Install npm deps + Chrome via doctor
+        run: |
+          cd engine && npm install --silent && cd ..
+          echo "=== doctor fix ==="
+          node engine/doctor.mjs --fix || true
+          echo "=== doctor check ==="
+          node engine/doctor.mjs || true
+
+      - name: Install Python deps
+        run: |
+          python3 -m pip install --quiet --upgrade pip
+          python3 -m pip install --quiet scipy numpy
+
+      - name: Render
+        run: |
+          mkdir -p scenes/${{ inputs.scene }}
+          DRAFT_FLAG=""
+          if [ "${{ inputs.draft }}" = "true" ]; then DRAFT_FLAG="--draft"; fi
+          echo "=== rendering ${{ inputs.scene }} (draft=$DRAFT_FLAG) ==="
+          node engine/render.mjs scenes/${{ inputs.scene }}/index.html scenes/${{ inputs.scene }}/film.mp4 $DRAFT_FLAG --no-audit 2>&1 | tee render.log
+          ls -la scenes/${{ inputs.scene }}/*.mp4 || true
+
+      - name: Upload final MP4
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.scene }}-film-mp4
+          path: |
+            external-repos/comic-print-short/scenes/${{ inputs.scene }}/film.mp4
+            external-repos/comic-print-short/render.log
+          retention-days: 30
+          if-no-files-found: warn
