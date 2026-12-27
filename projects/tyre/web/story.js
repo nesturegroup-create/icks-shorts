@@ -88,37 +88,57 @@ const woodTex = canvasTex(128, 256, (g, w, h) => {
   }
 });
 
-// shield pattern: concentric rings + spiral (generic ancient look, varies by seed)
+// oval Gallic-style shield with diamond + star pattern (Imperith reference)
 function shieldTex(seed) {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const c = document.createElement('canvas'); c.width = 256; c.height = 384; // oval shape (taller)
   const g = c.getContext('2d');
   const r = rng(seed);
-  // base color — faded blue, green, or dark red
-  const basePalette = [['#2a4c7a', '#c8b060'], ['#2a6a4c', '#c8b060'], ['#7a2a24', '#c8b060'], ['#1c3a5c', '#a88c3c']];
+  const basePalette = [
+    ['#2a4a74', '#c8b060'],  // blue + gold
+    ['#2a6a44', '#c8b060'],  // green + gold
+    ['#6a241c', '#c8a040'],  // dark red + gold
+    ['#1a3860', '#a88840'],  // navy + bronze
+  ];
   const [bg, trim] = basePalette[Math.floor(r() * 4)];
-  g.fillStyle = bg; g.fillRect(0, 0, 256, 256);
-  g.strokeStyle = trim; g.lineWidth = 6;
-  // ring
-  g.beginPath(); g.arc(128, 128, 100, 0, 6.28); g.stroke();
-  // inner diamond
-  g.beginPath(); g.moveTo(128, 50); g.lineTo(206, 128); g.lineTo(128, 206); g.lineTo(50, 128); g.closePath(); g.stroke();
-  // central spiral/boss
-  g.fillStyle = trim;
-  g.beginPath(); g.arc(128, 128, 20, 0, 6.28); g.fill();
+  // oval background
   g.fillStyle = bg;
-  g.beginPath(); g.arc(128, 128, 14, 0, 6.28); g.fill();
+  g.beginPath(); g.ellipse(128, 192, 115, 180, 0, 0, 6.28); g.fill();
+  // outer rim (thick)
+  g.strokeStyle = trim; g.lineWidth = 10;
+  g.beginPath(); g.ellipse(128, 192, 115, 180, 0, 0, 6.28); g.stroke();
   // inner ring
-  g.strokeStyle = trim; g.lineWidth = 3;
-  g.beginPath(); g.arc(128, 128, 60, 0, 6.28); g.stroke();
+  g.lineWidth = 4;
+  g.beginPath(); g.ellipse(128, 192, 95, 158, 0, 0, 6.28); g.stroke();
+  // central diamond
+  g.lineWidth = 7;
+  g.beginPath();
+  g.moveTo(128, 70); g.lineTo(200, 192); g.lineTo(128, 314); g.lineTo(56, 192);
+  g.closePath(); g.stroke();
+  // smaller inner diamond
+  g.lineWidth = 3;
+  g.beginPath();
+  g.moveTo(128, 120); g.lineTo(170, 192); g.lineTo(128, 264); g.lineTo(86, 192);
+  g.closePath(); g.stroke();
+  // central boss (metal dome)
+  g.fillStyle = trim;
+  g.beginPath(); g.arc(128, 192, 22, 0, 6.28); g.fill();
+  g.fillStyle = '#5a3a18';
+  g.beginPath(); g.arc(128, 192, 12, 0, 6.28); g.fill();
+  // decorative dots at diamond corners
+  g.fillStyle = trim;
+  for (const [x, y] of [[128, 70], [200, 192], [128, 314], [56, 192]]) {
+    g.beginPath(); g.arc(x, y, 6, 0, 6.28); g.fill();
+  }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
+  t.anisotropy = 8;
   return t;
 }
 const shieldTexA = shieldTex(11);
 const shieldTexB = shieldTex(23);
 const shieldTexC = shieldTex(47);
-const shieldTexes = [shieldTexA, shieldTexB, shieldTexC];
+const shieldTexD = shieldTex(79);
+const shieldTexes = [shieldTexA, shieldTexB, shieldTexC, shieldTexD];
 
 // Flame sprite: radial orange with soft alpha fade
 const flameTex = (() => {
@@ -207,6 +227,7 @@ const M = {
     new THREE.MeshStandardMaterial({ map: shieldTexA, roughness: 0.7, side: THREE.DoubleSide }),
     new THREE.MeshStandardMaterial({ map: shieldTexB, roughness: 0.7, side: THREE.DoubleSide }),
     new THREE.MeshStandardMaterial({ map: shieldTexC, roughness: 0.7, side: THREE.DoubleSide }),
+    new THREE.MeshStandardMaterial({ map: shieldTexD, roughness: 0.7, side: THREE.DoubleSide }),
   ],
 };
 
@@ -270,8 +291,8 @@ scene.add(water);
 const hemi = new THREE.HemisphereLight(0x2a3a5a, 0x0a0a14, 0.6);
 scene.add(hemi);
 
-const moonLight = new THREE.DirectionalLight(0xa8c0ff, 1.1);
-moonLight.position.set(-80, 120, -120);
+const moonLight = new THREE.DirectionalLight(0xa8c0ff, 1.6);
+moonLight.position.set(-80, 120, 180);  // from camera side so shields visible
 moonLight.castShadow = true;
 moonLight.shadow.mapSize.set(2048, 2048);
 moonLight.shadow.camera.left = -260; moonLight.shadow.camera.right = 260;
@@ -281,6 +302,11 @@ moonLight.shadow.bias = -0.0005;
 moonLight.shadow.normalBias = 0.05;
 scene.add(moonLight);
 scene.add(moonLight.target);
+// cool fill light from camera direction (keyed to camera) — ensures shields are readable
+const camFill = new THREE.DirectionalLight(0x6a85a8, 0.55);
+camFill.position.set(0, 20, 200);
+scene.add(camFill);
+scene.add(camFill.target);
 
 // Fog gives atmospheric depth / mist feeling
 scene.fog = new THREE.Fog(0x0a1424, 100, 1200);
@@ -295,12 +321,13 @@ const mainland = new THREE.Group(); scene.add(mainland);
   // ground behind beach
   const ground = new THREE.Mesh(new THREE.BoxGeometry(1600, 14, 900), M.grassGround);
   ground.position.set(-500, 0, -550); ground.receiveShadow = true; mainland.add(ground);
-  // rolling hills
+  // rolling hills — dark green so they don't flare in fog
   const r = rng(99);
+  const hillMat = new THREE.MeshStandardMaterial({ color: 0x1c2e18, roughness: 1.0 });
   for (let i = 0; i < 24; i++) {
     const h = 40 + r() * 80;
     const wW = 80 + r() * 120;
-    const hill = new THREE.Mesh(new THREE.SphereGeometry(wW, 12, 8), M.grassGround);
+    const hill = new THREE.Mesh(new THREE.SphereGeometry(wW, 12, 8), hillMat);
     hill.scale.set(1, h / wW * 0.5, 1);
     hill.position.set(-1500 + r() * 2200, -8, -800 - r() * 500);
     mainland.add(hill);
@@ -561,69 +588,85 @@ for (let i = 0; i < 4; i++) {
 function makeSoldier(cloakMat, shieldMat, seed = 1) {
   const g = new THREE.Group();
   const r = rng(seed);
+  // Make soldiers visibly bigger and more detailed
   // legs — tapered cylinder
   const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.55, 2.0, 8), M.pants);
-  legs.position.y = 1.0; legs.castShadow = true; g.add(legs);
-  // torso — slightly wider capsule
-  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.52, 1.6, 10), M.tunic);
+  legs.position.y = 1.0; legs.castShadow = true;
+  legs.userData.isLegs = true;
+  g.add(legs);
+  // torso — wider
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.58, 1.6, 12), M.tunic);
   torso.position.y = 2.6; torso.castShadow = true; g.add(torso);
-  // cloak over back — slab box
-  const cloak = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.0, 0.12), cloakMat);
-  cloak.position.set(0, 2.5, -0.5); cloak.castShadow = true; g.add(cloak);
+  // cloak — bigger flowing cape visible behind
+  const cloak = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 2.8), cloakMat);
+  cloak.material = cloakMat.clone(); cloak.material.side = THREE.DoubleSide;
+  cloak.position.set(0, 2.4, -0.55); cloak.castShadow = true; g.add(cloak);
   // neck
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.3, 8), M.skin);
   neck.position.y = 3.55; neck.castShadow = true; g.add(neck);
   // head
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 12, 10), M.skin);
   head.position.y = 3.95; head.castShadow = true; g.add(head);
-  // helmet — half sphere + rim
-  const helm = new THREE.Mesh(new THREE.SphereGeometry(0.42, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), M.bronze);
+  // helmet
+  const helm = new THREE.Mesh(new THREE.SphereGeometry(0.44, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), M.bronze);
   helm.position.y = 4.0; helm.castShadow = true; g.add(helm);
-  // helmet rim (torus)
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 6, 20), M.bronze);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.05, 6, 20), M.bronze);
   rim.position.y = 4.0; rim.rotation.x = Math.PI / 2; g.add(rim);
-  // crest — thin ridge box on helmet top
-  const crest = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.55, 0.18), M.red);
-  crest.position.y = 4.42; g.add(crest);
-  // shield — circular disc on left arm
-  const shieldSize = 0.95;
-  const shieldDisc = new THREE.Mesh(new THREE.CylinderGeometry(shieldSize, shieldSize, 0.08, 24), shieldMat);
-  shieldDisc.position.set(0.6, 2.5, 0.1);
-  shieldDisc.rotation.z = Math.PI / 2;
-  shieldDisc.castShadow = true;
-  g.add(shieldDisc);
-  // shield rim
-  const shieldRim = new THREE.Mesh(new THREE.TorusGeometry(shieldSize, 0.05, 6, 24), M.bronze);
-  shieldRim.position.set(0.6, 2.5, 0.1);
-  shieldRim.rotation.y = Math.PI / 2;
+  // tall crest — more visible
+  const crest = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.75, 0.2), M.red);
+  crest.position.y = 4.55; g.add(crest);
+  // SHIELD — oval, large, held in front of body (visible from front)
+  const shieldW = 1.1, shieldH = 1.7;
+  const shieldGeo = new THREE.CircleGeometry(1, 32);
+  // scale to oval
+  shieldGeo.scale(shieldW, shieldH, 1);
+  const shieldFront = new THREE.Mesh(shieldGeo, shieldMat);
+  shieldFront.position.set(0.3, 2.5, 0.65);  // in front of body, slightly right arm
+  shieldFront.rotation.set(0, 0, 0);  // facing camera when soldier faces away
+  shieldFront.castShadow = true;
+  g.add(shieldFront);
+  // shield back (so visible from behind too)
+  const shieldBack = new THREE.Mesh(shieldGeo, M.woodDark);
+  shieldBack.position.set(0.3, 2.5, 0.62);
+  shieldBack.rotation.y = Math.PI;
+  g.add(shieldBack);
+  // shield rim (thick bronze border)
+  const shieldRim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.06, 6, 32), M.bronze);
+  shieldRim.position.set(0.3, 2.5, 0.65);
+  shieldRim.scale.set(shieldW, shieldH, 1);
   g.add(shieldRim);
-  // spear — long thin cylinder held in right hand
-  const spear = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 5.0, 6), M.wood);
-  spear.position.set(-0.35, 4.0, 0);
+  // spear — tall, visible above crest
+  const spear = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 5.5, 6), M.wood);
+  spear.position.set(-0.55, 4.2, -0.1);
   spear.castShadow = true;
   g.add(spear);
-  // spearhead — small cone
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.5, 6), M.iron);
-  tip.position.set(-0.35, 6.6, 0);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.6, 6), M.iron);
+  tip.position.set(-0.55, 7.0, -0.1);
   g.add(tip);
   return g;
 }
 
 /* ---------- SOLDIER CROWDS ---------- */
-// Prominent Macedonian camp on mainland shore — 60 soldiers in a loose formation
+// Prominent Macedonian camp — 80 soldiers in formation facing camera (shields visible)
 const crowdMainland = new THREE.Group();
 scene.add(crowdMainland);
 {
   const r = rng(101);
-  for (let i = 0; i < 60; i++) {
+  // Front row — tight formation facing camera (south-east, toward viewer)
+  for (let i = 0; i < 80; i++) {
     const cloak = r() > 0.4 ? M.cloakRed : M.cloakPurple;
-    const shieldM = M.shield[Math.floor(r() * 3)];
-    const s = makeSoldier(cloak, shieldM, i);
-    const x = -220 + (r() - 0.5) * 260;
-    const z = 20 + (r() - 0.5) * 80;
+    const shieldM = M.shield[Math.floor(r() * 4)];
+    const s = makeSoldier(cloak, shieldM, i + 1);
+    // Arrange in 4 rows of 20 — grid formation
+    const row = Math.floor(i / 20);
+    const col = i % 20;
+    const x = -300 + col * 14 + (r() - 0.5) * 3;
+    const z = 40 + row * 10 + (r() - 0.5) * 2;
     s.position.set(x, 0, z);
-    s.rotation.y = Math.PI + (r() - 0.5) * 0.4;  // face east toward Tyre
+    // Face camera (south, +z direction looking at viewer = rotate 0)
+    s.rotation.y = (r() - 0.5) * 0.15;  // small variation, mostly facing forward
     s.userData.sway = r() * 6.28;
+    s.userData.stepPhase = r() * 6.28;
     s.userData.baseY = 0;
     crowdMainland.add(s);
   }
@@ -650,10 +693,10 @@ function makeTorchPole(x, z) {
   g.position.set(x, 0, z);
   return g;
 }
-// Place 8 torches around camp (limit for perf)
+// Place 10 torches between soldier rows + front + sides
 const torchPositions = [
-  [-320, 40], [-240, 30], [-170, 50], [-100, 35], [-40, 45],
-  [-300, -20], [-200, -10], [-120, -5]
+  [-310, 55], [-250, 55], [-180, 55], [-110, 55], [-40, 55],  // front line
+  [-290, 90], [-220, 90], [-150, 90], [-80, 90], [-10, 90],  // back line
 ];
 for (const [tx, tz] of torchPositions) {
   const t = makeTorchPole(tx, tz);
@@ -751,8 +794,15 @@ function shotAt(f) {
 
 function updateCrowd(group, f) {
   group.children.forEach((m, i) => {
-    m.position.y = m.userData.baseY + Math.sin(f * 0.1 + m.userData.sway) * 0.03;
-    m.rotation.y = m.rotation.y + Math.sin(f * 0.06 + i * 0.3) * 0.002;
+    // breathing + slight step/sway
+    const phase = m.userData.stepPhase || 0;
+    m.position.y = m.userData.baseY + Math.abs(Math.sin(f * 0.15 + phase)) * 0.06;
+    // head/body sway side to side (shield rocks visibly)
+    m.rotation.z = Math.sin(f * 0.08 + phase) * 0.03;
+    // whole body subtle turn
+    m.rotation.y = m.userData.baseRotY || m.rotation.y;
+    if (m.userData.baseRotY === undefined) m.userData.baseRotY = m.rotation.y;
+    m.rotation.y = m.userData.baseRotY + Math.sin(f * 0.04 + phase * 0.5) * 0.05;
   });
 }
 
@@ -808,7 +858,7 @@ function shotState(f) {
   let camPos = V3(-200, 40, 100), camLook = V3(ISLAND_X, 30, 0), fov = 42;
   let moonPos = V3(-200, 300, -400);
   let hemiInt = 0.6, hemiSky = 0x2a3a5a, hemiGround = 0x0a0a14;
-  let moonInt = 1.1;
+  let moonInt = 1.6;
   let fogN = 100, fogF = 1200, fogCol = 0x0a1424;
   let causeP = 0, causeW = 1, causeCharred = false;
   let fireOn = [false, false, false, false, false];
@@ -817,12 +867,16 @@ function shotState(f) {
   let crowdML = false, workersOn = false, oldCityCrumble = 0;
 
   if (S.name === 'hook') {
-    // Hero shot — camera pushes past torch camp, Tyre fortress glows in distance
-    const p0 = V3(-500, 18, 130), p1 = V3(-320, 22, 85);
+    // Hero shot — camera low-angle looking across formation TOWARD Tyre on horizon
+    // Soldiers in foreground, fortress on horizon
+    const p0 = V3(-150, 6, 110), p1 = V3(-150, 10, 95);
     camPos = lerpV(p0, p1, smoothstep(0, 1, t));
-    camLook = V3(ISLAND_X - 60, 20, 0);
-    fov = 36;
+    camLook = V3(ISLAND_X - 50, 18, 0);  // look over formation toward Tyre
+    fov = 38;
     crowdML = true;
+    hemiInt = 0.85; hemiSky = 0x4260a0;
+    fogN = 180; fogF = 1400;  // keep fortress visible in haze
+    moonInt = 1.8;
   }
   else if (S.name === 'decision') {
     const p0 = V3(-700, 110, 300), p1 = V3(-500, 90, 220);
@@ -918,6 +972,10 @@ window.renderFrame = (f) => {
   moonLight.position.copy(S.moonPos);
   moonLight.target.position.copy(S.camLook);
   moonLight.intensity = S.moonInt;
+  // camFill always comes from camera side
+  const camDir = S.camPos.clone().sub(S.camLook).normalize();
+  camFill.position.copy(S.camLook).add(camDir.multiplyScalar(300)).add(V3(0, 60, 0));
+  camFill.target.position.copy(S.camLook);
   hemi.color.setHex(S.hemiSky);
   hemi.groundColor.setHex(S.hemiGround);
   hemi.intensity = S.hemiInt;
