@@ -1,0 +1,81 @@
+name: Muffo animated video render
+
+# Trigger manually from the Actions tab → "Muffo animated video render" → "Run workflow"
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: 'Story file name under external-repos/animated-video-skill/stories/ (without .txt)'
+        required: true
+        default: 'crush-hears-thoughts'
+      minutes:
+        description: 'Target length in minutes (use "natural" to use voice length, default natural)'
+        required: true
+        default: 'natural'
+      workers:
+        description: 'Parallel render workers (1-4)'
+        required: true
+        default: '2'
+
+jobs:
+  render:
+    name: Render ${{ inputs.story }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: external-repos/animated-video-skill
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: System deps (ffmpeg + build tools for skia-python)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core python3-pip \
+            libgl1 libglib2.0-0 libsm6 libxext6 libxrender1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: muffo-pip-${{ hashFiles('external-repos/animated-video-skill/requirements.txt') }}
+
+      - name: Install Python deps
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Confirm story exists
+        run: |
+          if [ ! -f "stories/${{ inputs.story }}.txt" ]; then
+            echo "ERROR: stories/${{ inputs.story }}.txt not found"
+            ls stories/ || true
+            exit 1
+          fi
+
+      - name: Render video
+        run: |
+          mkdir -p output
+          if [ "${{ inputs.minutes }}" = "natural" ]; then
+            python make.py --story "stories/${{ inputs.story }}.txt" --natural --workers ${{ inputs.workers }}
+          else
+            python make.py --story "stories/${{ inputs.story }}.txt" --minutes ${{ inputs.minutes }} --workers ${{ inputs.workers }}
+          fi
+          echo "=== output tree ==="
+          find output -type f -maxdepth 3
+
+      - name: Upload MP4 + thumbnail + subtitles
+        uses: actions/upload-artifact@v4
+        with:
+          name: muffo-${{ inputs.story }}
+          path: |
+            external-repos/animated-video-skill/output/**/video.mp4
+            external-repos/animated-video-skill/output/**/thumbnail.jpg
+            external-repos/animated-video-skill/output/**/subtitles.srt
+            external-repos/animated-video-skill/output/**/titles.txt
+          retention-days: 30
+          if-no-files-found: error

@@ -1,0 +1,69 @@
+title: What If Your CRUSH Could Hear EVERY Thought In Your Head?
+alt: She Can Hear What You Think | 1 Day. 100 Thoughts. ONE CRUSH. | The Day Your Brain Betrayed You
+thumb: SHE CAN HEAR | you shocked | classroom day | mia love
+lang: en
+cast:
+you = teen boy hair=messy haircolor=#2b2238 skin=tan outfit=jacket color=#2c8f7b color2=#f4ead2 backpack=#d9653b voice=boy
+mia = teen girl hair=ponytail haircolor=#5a2f2a skin=light outfit=dress color=#c9446b voice=girl
+mom = woman hair=bun haircolor=#4a2f22 skin=light outfit=shirt color=#8a5fb0 voice=woman
+rex = teen boy hair=curly haircolor=#231a2e skin=brown outfit=hoodie color=#e9785a voice=man
+teacher = man hair=bald beard=full haircolor=#7a5a4a skin=light glasses outfit=suit color=#5a6a4f voice=posh
+
+## bedroom morning playful
+@ you bed
+> You wake up. Normal Tuesday. {cam wide}
+> Then you hear... a voice. {show sign "FEED ME NOW"; sfx boom; fx impact}
+> Not out loud. INSIDE your head. {cam close you}
+you: What? {shocked pointself}
+> It is your dog. {sfx bark}
+> And somehow you heard what he was thinking. {you scared; cam close you}
+
+## kitchen morning playful
+@ mom farleft stand neutral | you x=740 stand confused
+> You walk into the kitchen, scared. {you walk 740; sfx step}
+> Your mother is making toast. {cam medium}
+> And her thought lands in your head like a brick. {show sign "NOT THE LUNCH AGAIN"; mom tired}
+you: I did NOT forget my lunch! {shocked point}
+mom: I did not say anything. {shocked shrug}
+> She stares at you. {mom scared; pause .5}
+> You grab your bag and RUN. {you run farright; sfx step}
+
+## school_yard day playful
+@ you center stand scared | rex farleft stand smug | mia farright stand neutral
+> At school, your best friend Rex is laughing. {cam wide}
+rex: Bro you look crazy. {laugh}
+> Then you hear him think... {pause .3; show sign "BEST FRIEND"; rex happy}
+> "He is actually my favourite person." {you happy}
+> You turn, and SHE walks in. {mia enter right; cam close mia}
+> Mia. Your crush since grade seven. {you scared pointself}
+> You brace for impact. {you cover}
+> Her thought is ONE word. {pause .5}
+> "Finally." {show sign "FINALLY"; mia love; fx sparkle; sfx ding}
+you: FINALLY?! {shocked pointself; fx exclaim}
+
+## classroom day tense
+@ teacher farleft stand angry | you x=960 sit scared
+> Math class. The teacher glares at you. {cam medium}
+> His thought is sharp. {show sign "RUIN MY DAY"; teacher angry}
+> So you decide to ruin his day differently. {you determined}
+> You raise your hand. {you up}
+> Solve the equation. First try. {fx sparkle; sfx ding}
+teacher: Correct. {shocked; sfx boom}
+> You hear him think... {pause .3; show sign "IMPOSSIBLE"; teacher scared}
+> "This kid has powers." {cam close you; you happy}
+
+## school_hall day playful
+@ you x=640 stand confused | mia farright stand happy
+> The bell rings. Mia walks up to you. {mia walk 1200; sfx step}
+mia: Hey. I have wanted to tell you something. {happy}
+> You PANIC. You cover your ears. {you cover scared; fx shake}
+you: Wait! Don't think it! {scared reach}
+mia: Relax. I was going to say... {annoyed point}
+mia: ...you have ketchup on your shirt. {annoyed shrug}
+> You look down. Ketchup. Everywhere. {you embarrassed; cam close you; sfx fail}
+> And then you hear her final thought. {pause .4}
+> "Idiot." {show sign "IDIOT"; mia smug}
+> Then: {pause .3}
+> "A cute idiot." {show sign "A CUTE IDIOT"; mia love; fx sparkle; sfx ding}
+> You smile. {you happy; cam close you; pause .5}
+> Maybe reading minds is not so bad. {cam close you; fx glow}

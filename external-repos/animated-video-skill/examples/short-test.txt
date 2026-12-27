@@ -1,0 +1,24 @@
+title: What If Your Dog Ran the House for One Day?
+alt: Your Dog Is Now Your Boss | Never Give Your Dog the Keys
+thumb: HE'S THE BOSS | you shocked cover | living_room day | dog smug
+cast:
+you = teen boy hair=messy haircolor=#2b2238 skin=tan outfit=jacket color=#2c8f7b color2=#f4ead2 backpack=#d9653b voice=boy
+mom = woman hair=bun haircolor=#5a2f2a skin=light outfit=shirt color=#c9446b voice=woman
+dog = dog voice=deep
+
+## living_room morning playful
+@ you left sit tired | dog right smug
+> What if you woke up, and your dog was in charge? {cam wide}
+dog: You are late. Sit. {annoyed}
+you: Did you just talk? {shocked; sfx pop}
+dog: I said sit. {angry}
+> You are already sitting. So somehow, you sit harder. {you scared; cam close you}
+> Then your mother walks in, holding a letter. {mom enter right; sfx door}
+mom: He owns the house now. I signed it for a biscuit. {embarrassed shrug}
+> {show letter "This house belongs to DOG"}
+you: Mom! {angry point; fx shake}
+
+## street evening sad rain
+@ you center slump sad
+> So that night you slept outside, and learned one thing. {cam medium you}
+> Always read what your dog makes you sign. {you crying; cam close you}

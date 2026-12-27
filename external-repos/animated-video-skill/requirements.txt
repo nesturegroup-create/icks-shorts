@@ -1,0 +1,6 @@
+skia-python>=138
+numpy>=1.26
+opencv-python-headless>=4.9
+edge-tts>=7.2
+imageio-ffmpeg>=0.5
+anthropic>=1.0

@@ -1,0 +1,618 @@
+title: What If EVERYONE Forgot You for ONE DAY?
+alt: You Woke Up and NOBODY Knows Who You Are | Your Own MOM Forgot Your Name... Then This Happened | What If the Whole World FORGOT You Overnight?
+thumb: WHO ARE YOU? | you shocked | hallway morning | mom angry point
+lang: en
+cast:
+you = teen boy hair=messy haircolor=#2b2238 skin=tan outfit=jacket color=#2c8f7b color2=#f4ead2 backpack=#d9653b voice=boy
+mom = woman hair=bun haircolor=#5a2f2a skin=light outfit=shirt color=#c9446b voice=woman
+dad = man hair=side haircolor=#4a2f22 skin=tan beard=mustache outfit=shirt color=#e0a33f pants=#5a4a3a voice=man
+mia = kid girl hair=ponytail haircolor=#5a2f2a skin=light outfit=tee color=#8b62b5 color2=#ffd98a voice=kid
+biscuit = dog color=#d98f45 voice=deep
+omar = teen boy hair=curly haircolor=#231a2e skin=brown outfit=hoodie color=#e9785a voice=man2
+teacher = man hair=bald beard=full haircolor=#7a5a4a skin=light glasses outfit=suit color=#5a6a4f color2=#c9742f voice=posh
+noor = teen girl hair=hijab haircolor=#3c7fb0 skin=tan outfit=dress color=#2f5f8f color2=#f4ead2 voice=girl
+cop = man hair=cap cap=#2f4a8f skin=dark outfit=uniform color=#3c5fa8 color2=#dfe8f5 voice=deep
+shopman = old man hair=bald beard=mustache skin=brown outfit=coat color=#f4ead2 color2=#c9423a voice=indian
+nurse = woman hair=bob haircolor=#c98a3a skin=light outfit=coat color=#e8f4f3 color2=#6fb3d6 voice=woman2
+nana = old woman hair=bun haircolor=#e4dfec skin=light glasses outfit=dress color=#8a5fb0 color2=#f3d79c voice=granny
+pigeon = bird voice=squeaky
+
+## bedroom morning playful
+@ you bed
+> What if you woke up one morning, and nobody on Earth remembered you? {cam wide}
+> Not your friends. Not your teachers. Not even your own mother.
+> It is seven o'clock. Your alarm rings. {show clock "7:00"; sfx ring}
+> You do what you do every morning. You ignore it.
+> And you wait for your mom to scream your name from the kitchen.
+> Five minutes. {pause .4}
+> Ten minutes. {you bed tired; cam close you}
+> Nothing.
+> And that is strange, because your mom has never missed a chance to scream your name.
+you: Mom? I am going to be late! {you center y=0 stand confused}
+> No answer. Only the smell of pancakes.
+> And you hate pancakes. She knows you hate pancakes. {you annoyed cross}
+> So you grab your bag, and you walk down the stairs. {you walk 1500; sfx step}
+
+## kitchen morning playful
+@ mom farleft stand happy | dad x=740 phone neutral | mia x=1160 stand happy
+> In the kitchen, your whole family is eating. {cam wide}
+> Four chairs. Three plates. {show number "3"}
+> And nobody looks up. {you enter farright; sfx step}
+you: Wow. Thanks for waking me up. {annoyed shrug}
+> Your mother turns around. {mom shocked}
+> She looks at you. She looks at the spoon in her hand.
+> And she holds that spoon like a sword. {mom scared fight; cam close mom}
+mom: Who are you, and why are you in my kitchen? {scared fight; sfx boom; fx impact}
+you: What? Mom, it's me. {confused pointself}
+mom: Do not call me Mom. I have one child, and she is right there. {angry point}
+mia: Hi, burglar! {happy wave}
+you: Mia, it's me. Your brother. {scared reach}
+mia: I always wanted a brother. {love}
+mia: But not this one. {annoyed cross}
+> Your father puts down his phone, very slowly. {dad determined stand}
+dad: Son. {determined}
+you: Yes! Thank you! Dad remembers! {happy cheer}
+dad: Son, I call everyone son. Please get out of my house. {annoyed point}
+> You laugh, because this has to be a joke. {you laugh}
+> You wait for them to laugh too.
+> Nobody laughs. {mom angry; dad angry; mia annoyed; you scared; cam close you; pause .5}
+you: Okay, look at the photo in the hallway. I am in the photo! {determined point; you run farright}
+
+## hallway morning tense
+@ you center point determined | mom left cross annoyed | dad farleft stand annoyed
+> You run to the wall, and you point at the family picture.
+you: There. That's us, last summer. {happy point}
+> And then you actually look at it.
+> {show photo "mom dad mia Summer"; sfx heartbeat}
+> Your mom. Your dad. Your sister.
+> And an empty space, exactly your size. {you shocked cover; cam xclose you; fx dark}
+you: No. No, I was standing right there. I had ice cream on my shirt! {scared reach}
+mom: You have ten seconds before I call the police. {angry hips}
+> And then you hear four little paws. {biscuit enter right happy; sfx bark}
+> Biscuit. Your dog. You raised him with a bottle.
+> Dogs never forget. Everybody knows that.
+you: Biscuit! Come here, boy! Tell them! {happy crouch}
+> Biscuit walks up to you. {biscuit walk 1250}
+> He smells your left shoe. He smells your right shoe. {cam close biscuit}
+> He thinks about it. {biscuit confused; pause .5}
+> And then he lifts his leg. {biscuit smug; cam close biscuit; sfx fail}
+you: Really? On my new shoes? {annoyed facepalm}
+mom: Good boy, Biscuit. {proud}
+> The door closes behind you. Or, to be precise, on you. {show door; sfx door}
+
+## street morning playful
+@ you center slump confused
+> So here you are. On the street, with one wet shoe. {cam wide}
+> You check your phone. {you phone neutral}
+> Contacts, zero. Messages, zero. Photos, zero. {show phone "0 contacts. 0 messages. 0 photos."}
+> Even the pizza place has blocked you. And that one really hurts. {you crying; cam close you}
+> On the lamp post, a pigeon is watching you. {pigeon right annoyed}
+you: What are you looking at? {annoyed}
+> The pigeon looks left. Then it looks right.
+> Then it flies away, as if you were nobody. {pigeon exit fly; sfx whoosh}
+> Did you know this? Every time someone watches this video without subscribing, one pigeon forgets a face.
+> So please. Think of the pigeons. {show sign "SAVE THE PIGEONS. SUBSCRIBE."}
+> Anyway. You have one hope left. {you determined}
+> Omar. Your best friend since you were four years old.
+> The boy who once ate a crayon, just so you would not have to eat it alone. {you proud}
+> He could never forget you. {you run farright; sfx whoosh}
+
+## school_yard morning playful crowd 5
+@ omar right stand happy | you enter left run
+you: Omar! Bro! Thank God! {happy cheer}
+> You go for your secret handshake. {you reach happy}
+> Slap. Spin. Elbow. Double snap. {sfx slap}
+> Omar does not move. He just watches you slap the air. {omar confused; cam two you omar}
+omar: Do you need a doctor? {confused}
+you: Omar, please. It's me. We met when we were four. {scared pray}
+omar: I do not know you, man. {annoyed shrug}
+you: You are afraid of butterflies! {point determined}
+> Omar's face goes white. {omar shocked; cam xclose omar; sfx glass}
+you: You sleep with a night light! It is shaped like a duck! {point}
+omar: Who told you about the duck? {scared}
+you: You did! At my house! You cried in my garden! {shrug}
+> The entire school yard is now listening. {crowd shocked; cam wide}
+omar: Everybody, I do not have a duck! {embarrassed up}
+> {crowd laugh; omar embarrassed cover; sfx crowd; cam wide}
+> So on the first day that he does not know you, you have already ruined his life. {you embarrassed}
+omar: Stay away from me, duck boy. {angry point; omar exit right}
+> And just like that, you lose eleven years. {you sad slump; cam close you; pause .4}
+
+## classroom morning playful
+@ teacher center stand annoyed | you left stand embarrassed | noor farright sit neutral
+> But school is school. So you walk into class, and you sit on your chair. {cam wide}
+teacher: Excuse me. Who are you? {annoyed}
+you: I'm in your class, sir. Since September. {embarrassed}
+teacher: Young man, I never forget a student. {proud cross}
+you: Sir, you call me Kevin. Every single day. My name is Leo. {annoyed}
+teacher: Well, there is no Leo on my list. And no Kevin either. {confused}
+> Honestly, for Mister Hale, nothing has changed. {you annoyed; cam close you}
+> But then you notice something on the board. {you confused}
+> The history test. It is today. {you shocked; sfx boom; cam close you}
+> The one you did not study for.
+> And slowly, very slowly, a beautiful idea enters your head. {you smug think; cam xclose you; sfx ding}
+> If nobody knows who you are...
+> Then nobody can call your parents. {you smug; fx glow}
+you: Sir, I'm the school inspector. {proud hips}
+teacher: You are fifteen. {annoyed}
+you: That is exactly what a bad teacher would say. {determined cross}
+> Mister Hale starts to sweat. {teacher scared; cam close teacher}
+teacher: Would the inspector like a coffee? {scared pray}
+you: Two sugars. And cancel the test. {smug}
+> {crowd neutral; show trophy "HERO"; sfx applause}
+> For the first time today, being nobody feels amazing. {you laugh cheer; fx confetti}
+
+## void morning playful
+@ you center smug hips
+> So let's think about this. No name means no rules. {cam medium you}
+> No homework. No bedtime. No, clean your room. {you happy cheer}
+> And every embarrassing thing you have ever done is gone. {you love}
+> The time you called your teacher Mommy. Deleted. {you embarrassed; show computer "Teacher = Mommy. DELETED"}
+> The time you waved back at someone who was waving at someone else. Deleted. {you wave happy}
+> The time you walked into a glass door, said sorry to the door, and then held it open. Deleted. {you proud; sfx glass}
+you: This is the best day of my life! {laugh cheer; fx confetti}
+> Remember that sentence. You will need it later. {cam close you; pause .3}
+
+## shop day playful
+@ shopman right stand happy | you left stand smug
+> First stop, the candy shop.
+> For three years, you have not been allowed in here.
+> Because of what the owner calls, the banana incident. {shopman happy; cam medium shopman}
+> There used to be a poster of your face on this door. {show sign "BANNED FOR LIFE"}
+> Today, there is no poster.
+shopman: Welcome, welcome, my friend! First time here? {happy up}
+you: First time ever. I love your bananas. {smug}
+> For one second, his left eye moves. {shopman confused; cam xclose shopman}
+> Somewhere deep inside, his body remembers. {shopman annoyed; sfx heartbeat}
+shopman: New customers get a free bag of candy! {happy}
+> You walk out with a free bag. {you hold happy}
+> You walk back in.
+you: Hello. First time here. {smug wave}
+> Wait. He remembers you from one minute ago. {shopman annoyed cross}
+shopman: I am old, boy. I am not a goldfish. {annoyed}
+> So the rule is simple. They have forgotten everything before this morning. {you think}
+> But from now on, they remember. {you scared; cam close you}
+> Keep that rule in your mind too. {show card "Rule number one"}
+
+## arena day epic crowd 6
+@ you center stand smug | teacher right cross annoyed
+> Second stop, the school basketball final. {cam wide; sfx crowd}
+> In your real life, you're not on the team. You are not even allowed to carry the water. {you embarrassed; cam close you}
+> Because last year, you scored the winning basket. For the other team. {show number "1"; sfx fail}
+> But nobody remembers that. {you smug; sfx ding}
+you: Coach! I'm the new star player. From abroad. {proud hips}
+teacher: From abroad? Which country? {confused}
+you: You would not know it. It is very tall there. {smug}
+> And five minutes later, you're wearing the number ten. {crowd happy; cam medium you}
+> You have one plan. Never, ever touch the ball.
+> You run left. You run right. You point at things. {you run farright; sfx whoosh}
+> You shout, defense, because you once heard somebody shout it. {you x=960 point determined}
+teacher: What a leader! {love cheer}
+> There are three seconds left. {show number "0:03"; sfx heartbeat}
+> And then the ball comes directly at your face. {you scared cover; cam xclose you; fx impact}
+> You close your eyes. {pause .3}
+> It hits your forehead. {you dead; sfx slap; fx shake}
+> It goes up. And up. And up. {crowd shocked; cam wide; sfx riser}
+> And it goes in. {crowd laugh; you shocked; sfx boom; fx flash}
+> {crowd laugh cheer; you cheer laugh; teacher cheer laugh; sfx applause; fx confetti; cam wide}
+teacher: Champion! What is your name, son? {love}
+> The whole arena goes quiet. Six hundred people want to hear your name. {crowd neutral; cam wide}
+you: Leo! {proud cheer; cam close you}
+> Leo! Leo! Leo! {crowd laugh cheer; sfx crowd; fx confetti}
+> And you look for your family in the crowd. Out of habit. {you happy}
+> Row four. Three empty seats. {cam close you; you sad}
+> They always come to watch you carry nothing. {you sad}
+> And today, for your first real basket, there's nobody to tell. {you slump sad; cam wide; pause .5}
+
+## park day playful
+@ you left sit happy | noor right stand happy
+> At noon you are in the park, eating candy for lunch. {cam wide}
+> And then somebody sits next to you. {noor sit}
+> It is Noor. From your class.
+> You have wanted to talk to her for two years. {you scared; cam close you}
+> Your longest conversation so far was in March. {show calendar "MARCH"}
+> She said, is this seat taken? And you said, good morning. At four in the afternoon. {you embarrassed facepalm}
+> But she does not remember that. {you smug; sfx ding}
+noor: Are you really the school inspector? {confused}
+you: No. I just did not study for the test. {embarrassed shrug}
+> And Noor laughs. {noor laugh}
+> She actually laughs. {you love; cam xclose you; sfx sparkle; fx sparkle}
+noor: So what is your real name? {happy}
+you: Leo. {happy}
+noor: You're funny, Leo. I feel like I would remember you. {happy think}
+> And there it is. A tiny pain, right in the middle of your chest. {you sad; cam close you; sfx heartbeat}
+> Because you sat behind her for two whole years.
+you: Yeah. I feel like that too. {sad}
+> You talk for one hour. About music. About ghosts. About why penguins look like waiters. {cam two you noor}
+> It is the best hour you ever had with her.
+> And it is also the first one.
+noor: My brother is waiting. See you around, new guy. {wave happy}
+> New guy. {noor exit right; you sad slump; pause .5}
+
+## cafe day calm
+@ dad center sit sad
+> You're hungry, so you walk into a small cafe. {cam wide; you enter left neutral}
+> And at the table in the middle, you see your father. {you shocked; cam close you}
+> He's alone, with a sandwich that he is not eating. {cam medium dad}
+> You should leave. This morning, he threw you out of his house. {you scared}
+> But you have never seen him look like this. {dad sad think; cam close dad}
+you: Is this seat free? {embarrassed}
+dad: You're the boy from my kitchen. {annoyed}
+you: I'm sorry about that. Wrong house. {embarrassed shrug}
+dad: It happens. {neutral}
+> It does not happen. But that is your dad. He's too polite to be right. {you happy sit; cam two you dad}
+you: Can I ask you something? Why do you look so sad? {confused}
+> He turns his cup. Once. Twice. {dad think sad; cam close dad}
+dad: You will laugh. {embarrassed}
+you: I won't. {neutral}
+dad: This morning, I found a bicycle in our garage. A small, red one. {confused}
+dad: My daughter hates bicycles. {confused shrug}
+dad: And I stood there, holding this little bike, and I started to cry. {sad; cam xclose dad}
+dad: And I don't know why. {crying; sfx heartbeat; pause .6}
+> But you know why. {you sad; cam xclose you}
+> You were six. You fell nineteen times. {show number "19"}
+> And nineteen times, he picked you up and said the same three words. {dad neutral}
+> {show card "One more time"}
+> You look at your hands, because you can't look at him. {you sad; cam close you}
+you: Maybe you taught somebody to ride it. {sad}
+dad: I think I would remember that. {sad}
+you: Yeah. You would think so. {sad; pause .4}
+> He pushes his sandwich across the table. {dad reach happy; cam two you dad}
+dad: Eat something, son. You look hungry. {happy}
+> Son. {you shocked; cam close you}
+> He calls everyone son. {pause .3}
+> But this time, you eat that word together with the sandwich. {you crying hold; cam medium you}
+> And at the door, you turn around one more time. {you walk 400 sad}
+you: Thank you for the bike. {sad}
+dad: What bike? {confused}
+you: Nothing. {happy; you exit left}
+
+## street day calm
+@ you center walk sad
+> You walk home the long way. {you walk 1500 sad}
+> You pass the wall where you wrote your name when you were seven. {you x=700 stand neutral}
+> The wall is clean. {cam close you; you sad}
+> You pass the tree you fell from, the day you broke your arm.
+> Your arm still has the scar. {you confused hold}
+> But the tree has no memory of you at all. {pause .4}
+> And you begin to understand something. {you think}
+> A memory is like a bridge. It needs somebody standing on both sides.
+> And today, you are standing on every bridge, alone. {you slump sad; cam wide}
+
+## school_yard evening tense
+@ omar center stand sad | you farleft stand neutral
+> At four o'clock, you go back to school. You want to say sorry to Omar. {cam wide}
+> You find him sitting alone. {omar sit sad}
+> In your real life, you walk home together. Every single day.
+> In this one, he has nobody to walk with. {cam close omar}
+you: Hey. Sorry about the duck. {embarrassed}
+omar: Oh, great. The duck boy is back. {annoyed}
+you: Why are you still here? {confused}
+omar: I don't know. Every day I wait here at four o'clock. {sad}
+omar: And today I have no idea what I am waiting for. {sad think; pause .5}
+> You feel something break in your throat. {you sad; cam xclose you; sfx heartbeat}
+> He forgot you. But his feet did not. {cam close omar}
+you: Maybe you are waiting for a friend. {sad}
+omar: Maybe. I hope he is not as weird as you. {smug}
+you: He's worse. {smug}
+> And for one second, Omar smiles exactly the way he always does. {omar happy; cam two you omar}
+> You take the last candy from your bag. {you hold neutral}
+> It is orange. It looks a lot like a crayon. {show box "ONE CANDY"}
+> You eat half. You give him the other half. {you reach happy; omar happy hold}
+omar: Why do I feel like I have done this before? {confused}
+you: Because you have. {happy}
+
+## hallway evening tense
+@ you center stand scared
+> Now it is getting dark. And you want to go home. {cam wide}
+> You have a key. {show key; sfx ding}
+> So you open the door, and you go inside. Very quietly. {sfx door; you walk 1300 scared}
+> You only want your bed. Just one night. {you tired}
+> You climb the stairs. You open the door of your bedroom.
+> And there is no bedroom. {you shocked; sfx boom; cam xclose you; fx dark}
+
+## void evening sad
+@ you center stand sad
+> When you were small, that room was a spaceship. {cam medium you; you happy}
+> On Mondays, it was a pirate ship. {you proud hips}
+> When there was a storm, Biscuit slept on your feet, and you sang to him, very quietly. {biscuit right scared; you love; sfx thunder; cam two you biscuit}
+> It was always the same little song. {you proud; cam close you}
+> Nana made it up. The first half was yours, and the second half was hers. {you happy}
+> Remember that song. It is important. {you neutral; cam xclose you; pause .4}
+
+## office evening sad
+@ you center stand shocked
+> It is an office. With a computer, and a very boring plant. {cam wide}
+> Where your bed was, there is a desk.
+> Where your drawings were, there is a calendar about taxes. {show calendar "TAX DAY"}
+> On the door frame, your dad used to mark your height every birthday. {you reach sad}
+> You put your hand on the wood. It is perfectly smooth. {cam close you; you crying; pause .5}
+you: I was here. {crying}
+you: I was really here. {crying slump}
+> And that is when you hear a voice behind you. {sfx step; you scared}
+mia: Burglar? {mia enter left confused}
+> Your little sister. In her pajamas. {cam close mia}
+> You put one finger on your lips. {you scared crouch}
+> And Mia opens her mouth, as wide as she can. {mia shocked; cam xclose mia; sfx riser}
+mia: Mom! The burglar is back, and he is crying! {shocked up; fx shake}
+
+## rooftop night sad
+@ you center sit sad
+> You climb onto the roof of the old bakery. {cam wide}
+> From up here, you can see the whole city. {you sad}
+> Every yellow window is somebody who is expected home. {cam medium you}
+> And then something lands next to you. {pigeon enter right neutral; sfx whoosh}
+> It is the pigeon. {cam close pigeon}
+you: Oh. It's you again. {annoyed}
+pigeon: Coo. {neutral}
+you: Do you know who I am? {sad}
+> The pigeon looks left. Then it looks right. {pigeon confused}
+> And it sits down, next to your leg. {pigeon happy; cam two you pigeon; sfx sparkle}
+> So somebody did subscribe. {you happy; sfx ding}
+you: This morning I said it was the best day of my life. {sad}
+you: No rules. No school. No parents. {sad}
+you: I just didn't know that all of those things were holding me up. {crying; cam xclose you; pause .6}
+pigeon: Coo. {sad}
+you: You're a very good listener. {happy}
+> And then the pigeon does something on your jacket. {pigeon smug; you annoyed; sfx fail}
+you: Okay. You are a medium listener. {annoyed; cam close you}
+> Below you, somebody turns on a flashlight. {you scared; sfx heartbeat}
+cop: Hey! You! Get down from there! {cop enter left angry point}
+
+## street night tense
+@ you center run scared
+> You run. {you run farright; sfx whoosh; fx speed}
+> Behind you, a blue light turns on. {sfx alarm; cop enter left run determined}
+cop: Stop! Police! {angry point}
+> You have never run from the police before. {you walk 1300 scared}
+> You did not even run in sports class. {you tired}
+> You last eleven seconds. {show number "11"}
+> And a very large hand lands on your shoulder. {you scared stand; cop walk 950; cam two you cop}
+cop: Good evening. {determined hips}
+
+## police night mystery
+@ cop right stand annoyed | you left sit tired
+> Ten minutes later, you are sitting at the police station. {cam wide}
+cop: Name? {annoyed}
+you: Leo. {tired}
+cop: Leo what? {annoyed}
+> He types your name into the computer. {sfx type}
+> {show computer "0 results. This person does not exist."; sfx buzz}
+cop: That is strange. {confused}
+> He looks under the keyboard, as if you might be there. {cop crouch confused; cam medium cop}
+cop: Address? {confused stand}
+you: It's a room full of taxes now. {sad}
+cop: Parents? {confused}
+you: They have a dog, a daughter, and a spoon. {sad shrug}
+> The officer puts down his pen. {cop sad}
+cop: Kid. Is there anybody I can call? Anybody at all? {sad}
+> And you want to give him a name. You really do. {you think sad; cam close you}
+> You go through every single person you know.
+> Your mom. Your dad. Mia. Omar. Noor. {you sad}
+> And then, at the very end of the list, there is one name you did not think about all day. {cam xclose you; sfx ding}
+> Actually, you have not thought about it for months. {you embarrassed; pause .5}
+> Your grandmother. {show photo "nana Nana Rose"}
+
+## void night sad
+@ nana center stand happy
+> Nana Rose lives in a home on the other side of the city. {cam medium nana}
+> When you were little, she was your favorite person in the world. {nana love}
+> She made you soup. She cheated at cards. She taught you how to whistle. {nana smug; show food "SOUP"}
+> And then, three years ago, she started to forget. {nana confused; fx dark}
+> First, it was small things. Her keys. Her glasses, which were on her nose. {nana confused think}
+> Then it was the days. Then it was the street where she lived. {nana scared}
+> And then, one Sunday, you walked in with flowers, and you said, hi Nana. {you enter left happy}
+> And she looked at you, very politely. {nana neutral; cam close nana}
+nana: Hello, dear. Are you the new gardener? {confused}
+> You laughed. You said it was okay. {you laugh; cam close you}
+> And then you cried in the car, the whole way home. {you crying slump; cam xclose you; pause .5}
+> After that day, you always had a reason not to go. {you sad}
+> Homework. Football. A headache. {show phone "Sorry, can't come this Sunday"}
+> The truth is, it hurt too much to be a stranger to her. {you sad slump}
+> So one year ago, you stopped visiting. {cam wide; pause .7}
+
+## street night sad rain
+@ cop right stand sad | you left stand sad
+cop: So, is there somebody? {neutral}
+you: There is my grandmother. {sad}
+you: But she forgot me a long time ago. {sad slump}
+cop: Then you have nothing to lose, right? {happy}
+> He drives you there, in the rain. {cam two you cop}
+> He even turns on the blue light for you. Just once. {sfx alarm; you happy}
+cop: Do not tell my boss. {smug}
+
+## hospital night calm
+@ nurse right stand neutral | you left stand scared
+> It's almost ten o'clock. The hallway smells like soap and old flowers. {cam wide}
+nurse: Visiting hours are over, sweetheart. {neutral}
+you: I know. I just need one minute. {sad pray}
+nurse: Who are you here for? {confused}
+you: Rose. Room twelve. {sad}
+> The nurse looks at her list. Then she looks at you, for a long time. {nurse shocked; cam close nurse}
+nurse: Nobody has visited Rose for a year. {sad}
+> And that sentence hits you harder than the whole day. {you crying; cam xclose you; sfx boom; pause .5}
+> Because that is not the magic. {you sad}
+> Nobody erased that.
+> You did that one yourself. {you sad slump; pause .7}
+nurse: Go on. One minute. {happy}
+
+## living_room night calm
+@ nana x=1160 sit neutral | you farleft stand scared
+> She is sitting in her chair, next to the window. {cam wide}
+> She's smaller than you remember. {cam close nana}
+> You stand at the door. And you prepare yourself. {you scared; cam close you}
+> You already know what she is going to say. Hello, dear. Are you the new gardener?
+> You decide that you'll say yes. {you sad}
+> You'll talk about roses for one minute. And then you'll go. {pause .4}
+> You take one step. The floor makes a noise. {you walk left sad; sfx step}
+> And Nana Rose turns her head. {nana confused; cam close nana; sfx heartbeat}
+> She puts on her glasses. {nana think confused}
+> She looks at your jacket. She looks at your terrible hair. {cam medium you}
+> And her eyes get very, very big. {nana shocked; cam xclose nana; pause .8}
+nana: Leo? {shocked; sfx sparkle; pause 1}
+> You stop breathing. {you shocked; cam xclose you; pause .5}
+you: What did you say? {shocked}
+nana: Leo, my little lion. You're late for your soup. {love up; fx glow}
+> And your legs just stop working. {you crying crouch; cam medium you; pause .6}
+you: You know who I am? {crying}
+nana: What a silly question. Of course I know who you are. {happy}
+nana: You are the boy who sings to the dog when he thinks that nobody is listening. {happy; cam close you}
+nana: You're the boy who ate a crayon first, so that Omar would not be scared. {happy think}
+> And you remember it now. She is right. {you shocked}
+> It was not Omar who ate it for you. {cam close you; you crying}
+> It was you who ate it for him. {pause .6}
+nana: You are the boy who gives his candy away, and then says he wasn't hungry. {love}
+> The whole world has forgotten you. {cam wide}
+> And the only person who remembers everything, is the one who had forgotten everything. {cam close nana; nana happy; pause .7}
+
+## living_room night sad
+@ nana x=1160 sit happy | you x=800 sit sad
+you: Nana, I have to tell you something. {sad}
+you: I stopped coming. {sad; cam xclose you}
+you: You did not know my name anymore. And it hurt. So I stopped. {crying}
+> You wait for her to be angry. {nana neutral; cam close nana; pause .5}
+> She takes your hand. {nana reach happy}
+nana: Do you know what it is like, inside my head? {sad}
+nana: It is like a big house at night. {neutral; cam close nana}
+nana: Every day, somebody turns off the light in one more room. {sad; fx dark}
+nana: Some mornings, I can't find the room with your name on it. {sad}
+you: Then where do I go? {crying}
+nana: Oh, my lion. You do not go anywhere. {happy}
+nana: You're in the room, in the dark, singing to the dog. {love}
+nana: And I can hear you through the wall. {love; cam xclose nana; pause .8}
+> You can't talk. So you put your head on her shoulder. {you crying; cam two you nana}
+nana: When you visit me, and I ask if you are the gardener... {smug}
+nana: I do not know who you are. {neutral; cam close nana}
+nana: But I'm always so happy that you came. {happy; pause .8}
+> She says it so simply. {you sad; cam close you}
+> And you think about Omar, waiting at four o'clock, without knowing why.
+> You think about Noor, laughing next to a stranger.
+> They lost your name. But something stayed. {you happy; cam close you; sfx sparkle}
+> It turns out, people do not keep you in their memory.
+> They keep you somewhere much harder to erase. {show heart; sfx heartbeat}
+> Then Nana opens a drawer, and she takes out an old tin box. {nana hold happy; sfx door}
+> {show box "FOR LEO"}
+> Inside, there are hundreds of little pieces of paper. {cam medium nana}
+nana: When I noticed that I was forgetting, I started to write things down. {neutral}
+> You take the first one. {you confused hold; cam close you}
+> {show letter "Leo likes the crust of the bread"}
+> You take another one. {you shocked}
+> {show letter "Leo is afraid of thunder. Do not tell him that I know"}
+> And another one. {you crying}
+> {show letter "If a boy comes and says he is nobody special, it is Leo"; pause .5}
+you: Nana, there must be three hundred of these. {crying}
+nana: I was afraid of losing you. So I hid you, everywhere. {love; cam xclose nana; pause .6}
+> You lost your name for one single day, and it almost destroyed you. {you sad; cam close you}
+> She's been losing hers for three years. And she used that time to save yours. {cam two you nana; pause .7}
+
+nana: Now, take the cards. I am going to destroy you. {smug}
+you: You always cheat. {smug}
+nana: I do not remember that. {proud}
+> You play until midnight. She wins every game. {nana laugh cheer; you laugh; sfx applause}
+> At some point, you fall asleep on the floor, next to her chair. {you lie sleep; cam wide}
+> And right before you close your eyes, she whispers something. {nana love; cam close nana}
+nana: Good night, Leo. {love; pause 1}
+
+## void morning mystery
+> {show clock "7:00"; sfx ring}
+> {show card "The next morning"}
+
+## bedroom morning playful
+@ you bed
+> Your alarm rings. You are in a bed. {cam wide}
+> Your bed. {you bed shocked; cam close you}
+> Your drawings are on the wall. The boring plant is gone. {you center y=0 stand shocked}
+mom: Leo! You're late! Leo! Get down here, right now! {sfx boom; fx shake}
+> It is the ugliest scream in the entire world. {you love; cam close you}
+> And you have never heard anything so beautiful. {you crying; fx glow}
+
+## kitchen morning playful
+@ mom farleft stand angry | dad x=740 phone neutral | mia x=1160 stand annoyed
+mom: Leo, I called you six times! {angry hips}
+> You run into the kitchen, and you hug your mother so hard that she drops the spoon. {you enter left run happy; sfx glass}
+mom: What did you break? {scared}
+you: Nothing. {love}
+mom: How much does it cost? {annoyed}
+you: Nothing, Mom. Say my name again. {love}
+mom: Leo? {confused}
+you: One more time. {crying}
+mom: Leo, are you sick? {scared}
+> On the table, there are four plates. {show number "4"; sfx ding}
+dad: Morning, son. {neutral}
+> And this time, you're almost sure that he means you. {you happy; cam close you}
+mia: Why is he smiling at my pancakes? {annoyed point}
+> You eat eleven pancakes. You still hate pancakes. {you happy hold; cam close you}
+
+## park morning calm
+@ dad right stand neutral | you left stand happy
+> Before school, you ask your dad to come outside. {cam wide}
+dad: Son, I'm going to be late. {confused}
+you: Just one question. The red bike in the garage. Do you remember it? {embarrassed}
+> Your father does not need to think. Not for one second. {dad happy; cam close dad}
+dad: You fell nineteen times. {happy}
+you: You counted? {shocked; cam close you}
+dad: Son, I counted everything. {love; cam xclose dad; sfx heartbeat}
+> And that's when you understand what the word son means, when he says it to you. {you crying; cam xclose you}
+dad: Are you crying? {confused}
+you: It is the wind. {crying cover}
+> There is no wind. {cam wide; pause .4}
+> And your father, who is too polite to be right, looks up at the sky. {dad think neutral; cam medium dad}
+dad: Yes. It's a very strong wind. {love}
+
+## hallway morning calm
+@ you center stand happy | biscuit right stand happy
+> On the wall, there's the family picture. {cam medium you}
+> {show photo "mom you mia dad Summer"; sfx sparkle}
+> Your mom. Your dad. Your sister. And you, with ice cream on your shirt.
+> Biscuit walks up to you. He smells your left shoe. {biscuit neutral; cam close biscuit}
+> He smells your right shoe. {biscuit confused}
+you: Biscuit. Don't you dare. {scared}
+> And he lies down on your feet, the way he has done every morning since he was tiny. {biscuit love; cam two you biscuit}
+
+## school_yard morning playful crowd 4
+@ omar right stand happy | you left stand happy
+omar: Bro! Where were you? I waited for you at four o'clock yesterday! {annoyed shrug}
+> Slap. Spin. Elbow. Double snap. {you cheer happy; omar cheer happy; sfx slap; cam two you omar}
+you: I will never tell anyone about the duck. {happy}
+omar: What duck? {scared; cam xclose omar}
+> Then you see Noor, near the gate. {noor enter farright neutral}
+> She does not remember the park. {you sad; cam close you}
+> She does not remember the penguins, or the ghosts, or the best hour of your life.
+> Yesterday, that would have killed you. {you think}
+> But today, you know how this works. {you determined; sfx ding}
+you: Hi. I'm Leo. I sit behind you. {happy wave}
+you: Do you think penguins look like waiters? {embarrassed}
+> Noor looks at you. {noor confused; cam close noor; pause .5}
+> And then she laughs. Exactly the same laugh. {noor laugh; you love; sfx sparkle}
+noor: It's funny. I dreamed about penguins last night. {confused think}
+
+## living_room evening calm
+@ nana x=1160 sit neutral | you left enter hold happy
+> And on Sunday, you go back to room twelve. {cam wide}
+> You are carrying flowers, and a deck of cards.
+> Nana Rose is in her chair, next to the window. {cam close nana}
+> You smile at her. {you happy; cam close you}
+you: Hi, Nana. {happy}
+> She turns her head. She puts on her glasses. {nana confused think; cam close nana; sfx heartbeat}
+> She looks at your jacket. She looks at your terrible hair. {pause .5}
+nana: Hello, dear. {neutral}
+nana: Are you the new gardener? {confused; pause 1}
+> A year ago, this sentence broke you. {you neutral; cam xclose you; pause .5}
+> Today, you sit down next to her. {you x=800 sit happy; cam two you nana}
+you: Yes. I'm the new gardener. {happy}
+you: And I'm terrible at cards. {smug}
+> Her eyes light up. {nana smug; sfx ding; cam close nana}
+nana: Oh, you poor boy. {smug}
+> She wins the first game. And the second. And the third. {nana laugh; you laugh; cam two you nana}
+> And while she shuffles the cards, you start to hum a song. Very quietly. {you proud; cam close you}
+> It is the one you sing to the dog. {pause .5}
+> Her hands stop moving. {nana confused; cam close nana; pause .8}
+> She doesn't know your name. She does not know what day it is.
+> But she closes her eyes. And she hums the second part. {nana proud; cam xclose nana; sfx sparkle; pause 1}
+> You used to think that being loved means being remembered. {you crying; cam close you}
+> But names can be lost. Faces can be lost. Whole years can be lost, in a single night.
+> And love still sits there, in the dark, singing through the wall. {cam two you nana; nana happy; fx glow}
+> So call the person you have been avoiding. {you happy; cam close you}
+> Go and sit next to them. Even if they ask who you are. {cam wide}
+> Because one day, somebody will forget your name. {pause .4}
+> And they'll still be so happy, that you came. {nana love; you love; cam two you nana; pause 1.6}

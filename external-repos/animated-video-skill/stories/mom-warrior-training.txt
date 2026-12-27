@@ -1,0 +1,163 @@
+﻿title: What If Your MOTHER Had Been Preparing You To Be A WARRIOR Since BIRTH?
+alt: Your Sweet Mom Was a Hidden Assassin This Whole Time | 14 YEARS of Secret Training | Mom's REAL Identity Is Terrifying
+thumb: SHE TRAINED YOU | you shocked | kitchen night | mom smug
+lang: en
+cast:
+you = teen boy hair=messy haircolor=#2b2238 skin=tan outfit=jacket color=#2c8f7b color2=#f4ead2 backpack=#d9653b voice=boy
+mom = woman hair=bun haircolor=#4a2f22 skin=light outfit=shirt color=#c9446b voice=woman
+dad = man hair=side haircolor=#4a2f22 skin=tan beard=mustache outfit=shirt color=#e0a33f pants=#5a4a3a voice=man
+mia = kid girl hair=ponytail haircolor=#5a2f2a skin=light outfit=tee color=#8b62b5 voice=kid
+marcus = teen boy hair=spiky haircolor=#231a2e skin=light outfit=hoodie color=#2a2a40 voice=man2
+rex = teen boy hair=curly haircolor=#231a2e skin=brown outfit=hoodie color=#e9785a voice=man3
+teacher = man hair=bald beard=full haircolor=#7a5a4a skin=light glasses outfit=suit color=#5a6a4f voice=posh
+general = old man hair=bald beard=mustache skin=tan outfit=uniform color=#3a4a3a voice=deep
+
+## kitchen morning playful
+@ mom farleft stand happy | you x=740 stand tired
+> Every morning, since you were a baby, your mother has made you breakfast. {cam wide}
+> Not pancakes. Not cereal. {show sign "NOT PANCAKES"; mom smug}
+> Just one piece of toast and one glass of water. {show food "1 toast"; cam close you}
+you: Mom. Can I please have something else? {tired shrug}
+mom: One toast. One water. Chew slowly. {neutral point}
+you: Why? {confused}
+mom: Because a soldier does not eat like a king. {smug smile}
+you: But I am not a soldier. {annoyed facepalm}
+mom: Not yet. {smug; cam close mom; pause .4; sfx heartbeat}
+
+## kitchen morning playful
+@ mom farleft stand neutral | you x=740 sit neutral | dad farright stand phone | mia x=1200 stand happy
+> Your father walks in, late for work. {dad walk 1300; sfx step}
+dad: Honey, where is my coffee? {tired}
+mom: You know I do not drink coffee. Brew it yourself. {annoyed point}
+dad: One coffee! I ask for ONE coffee for twenty years! {angry shrug}
+mom: You get one toast. Like the boy. {neutral point you}
+dad: You are so weird. {sad shrug}
+> Your little sister Mia eats candy for breakfast. {mia happy}
+mia: Mom. Can I have a soldier breakfast too? {happy point}
+mom: No. You will eat cake. {proud}
+> You stare at your mom. {you confused}
+you: So wait. I am the only one on toast and water? {shocked pointself}
+mom: Yes. {neutral; pause .4; cam close mom}
+
+## school_yard day tense
+@ you center stand neutral | marcus farleft stand smug | rex farright stand worried
+> At school, Marcus has been pushing you for months. {cam wide; sfx step}
+> You have never fought back. Your mom told you not to. {show sign "NEVER FIGHT BACK"; cam close you}
+> Today, Marcus takes your backpack. {marcus walk 540; sfx boom}
+marcus: You are not going to do anything. You never do. {smug laugh}
+you: Give it back. {neutral}
+marcus: Or what? {angry}
+> You feel your feet move before you decide to. {cam close you; fx speed}
+> You duck under his arm. {you crouch; sfx whoosh}
+> You step behind him. {you walk 1000}
+> You tap the back of his knee. {you point; sfx slap}
+> Marcus falls. Gently. Like a leaf. {marcus slump; sfx fail; fx impact}
+rex: Dude. {shocked}
+marcus: What did you just do? {scared sit}
+you: I... I do not know. {shocked pointself; cam close you}
+> Your backpack is in your hand. {you hold; pause .5}
+> You did not pick it up. {confused}
+
+## classroom day tense
+@ teacher farleft stand angry | you x=960 sit scared
+> Mr. Harris calls you to his office. {you walk 960; sfx step}
+teacher: Marcus says you broke his wrist. {angry hips}
+you: I did not touch him! {scared shrug}
+teacher: Marcus is one hundred and eighty pounds. {teacher annoyed point}
+teacher: You are one hundred and twenty. {annoyed}
+teacher: And you put him on the ground in three seconds. {cam close teacher; angry}
+you: I did not mean to. {sad shrug}
+teacher: Who taught you? {determined}
+you: Nobody. Honest. {scared}
+> Mr. Harris sits down slowly. {teacher sit tired; cam close teacher}
+teacher: Son. Who. Taught. You. {determined; pause .4; sfx heartbeat}
+you: My mom? {confused pointself}
+teacher: Your mother? {shocked}
+you: She teaches me how to pour tea. How to walk. How to breathe. {neutral shrug}
+teacher: What is her name? {worried}
+you: Sarah. Sarah Reed. {neutral}
+> Mr. Harris goes completely white. {teacher scared sleep; cam close teacher; fx dark; sfx riser}
+
+## living_room evening mystery
+@ you farleft stand determined | mom farright sit neutral
+> You go home. You stand in front of your mother. {cam medium}
+you: Who are you, really? {angry point; fx impact; sfx boom}
+mom: I am your mother. {neutral}
+you: My principal almost passed out when I said your name. {determined}
+mom: Your principal was my junior officer. {smug smile; sfx ding; cam close mom}
+you: WHAT? {shocked pointself; fx exclaim}
+mom: Sit. Eat your toast. Drink your water. We will talk. {smug point}
+> Your hands shake. {you scared}
+> You sit. {you sit}
+> You pick up the toast. {you hold}
+> You eat. One bite. Slow chew. {cam close you; sfx step}
+mom: Good. You remembered. {proud}
+you: Fourteen years. {shocked; pause .4}
+you: You have been training me for fourteen years? {angry pointself}
+mom: Since the day you were born. {smug; cam close mom}
+
+## living_room evening mystery
+@ you x=640 sit scared | mom farright stand determined
+> She stands up. She walks to the shelf. {mom walk 1300; sfx step}
+> She picks up a photo. {mom hold}
+> She shows you. {reach}
+> It is her. Twenty years younger. In a uniform. {show photo "mom 2006 uniform"; mom proud}
+> Standing next to the President of France. {cam close photo}
+you: You... you were a soldier? {shocked}
+mom: I was a General. {smug}
+you: A GENERAL? {shocked shrug; fx exclaim; sfx boom}
+mom: I retired the day you were born. {neutral; cam close mom}
+mom: But I never stopped training. {smug smile}
+you: Why me? {confused}
+mom: Because the world is going to need someone, someday. {proud}
+mom: And I needed to be sure you would be ready. {determined point; sfx heartbeat}
+
+## kitchen evening tense
+@ you center stand angry | mom farright stand neutral | dad farleft stand confused
+> Your father walks in. {dad walk 540; sfx step}
+dad: What is going on? Why is Marcus in the hospital? {worried}
+> You turn to your mom. {point}
+you: Does Dad know? {angry}
+mom: No. {neutral}
+dad: Know what? {confused}
+> You and your mom look at each other. {cam close you}
+mom: Sit down. {point}
+dad: Sarah... who are you? {scared sit}
+> Your mom smiles. The warmest smile you have ever seen on her. {mom love; cam close mom; pause .5}
+mom: I am your wife. {neutral}
+mom: And the mother of your son. {smug smile}
+mom: Everything else, you do not need to know. {proud}
+
+## forest night mystery
+@ you center stand determined | general farright stand neutral
+> That night, your mom takes you to the forest. {cam wide; fx dark}
+> There is a man waiting in the clearing. {cam medium; sfx step}
+> Tall. Old. Military uniform. {general angry}
+general: So. This is the boy. {deep voice}
+mom: This is my son. {proud point}
+general: Does he know? {determined}
+mom: He knows I taught him. He does not know why. {smug}
+general: Then it is time. {general angry}
+> The general turns to you. {cam close general}
+general: Someone is coming for your mother. {determined; pause .4; sfx heartbeat}
+general: She saved too many lives. She made too many enemies. {determined}
+general: They will come to the house. They will come for her. {angry; cam close you}
+general: Can you protect her? {determined; cam close you}
+> You look at your mom. {think}
+> She is small. Tired. Your mom. {mom neutral; cam close mom}
+you: I can. {determined fist; fx sparkle}
+> The general smiles for the first time. {general happy; sfx ding}
+general: Good. Then we start tomorrow. {proud; fx glow}
+
+## bedroom night calm
+@ you center stand neutral
+> That night, you sit on your bed. {you sit; cam medium}
+> You are not scared. {neutral}
+> You are not confused. {neutral}
+> For the first time in fourteen years, {cam close you; pause .4}
+> everything about your mother makes sense. {you happy; fx sparkle}
+> The slow chewing. The one toast. The walking without stepping on leaves. {show sign "FOURTEEN YEARS"; cam close you}
+> You smile. {you happy; fx glow}
+you: My mom is a general. {smug pointself}
+> And one day, you will be too. {cam close you; fx sparkle; sfx ding; pause .6}
+

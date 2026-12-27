@@ -1,0 +1,94 @@
+﻿title: What If Your Grandma Secretly Trained You For 10 YEARS Without You Knowing?
+alt: Your Sweet Grandma Was Actually a Hidden Assassin | 10 YEARS of Training and You Never Knew | The Moment You Discover Grandma's REAL Identity
+thumb: SECRETLY TRAINED | you shocked | living_room evening | grandma smug
+lang: en
+cast:
+you = teen boy hair=messy haircolor=#2b2238 skin=tan outfit=jacket color=#2c8f7b color2=#f4ead2 backpack=#d9653b voice=boy
+grandma = old woman hair=bun haircolor=#e4dfec skin=light glasses outfit=dress color=#8a5fb0 color2=#f3d79c voice=granny
+mom = woman hair=bun haircolor=#5a2f2a skin=light outfit=shirt color=#c9446b voice=woman
+bully = teen boy hair=spiky haircolor=#231a2e skin=light outfit=hoodie color=#2a2a40 voice=man2
+rex = teen boy hair=curly haircolor=#231a2e skin=brown outfit=hoodie color=#e9785a voice=man
+mrsharp = man hair=bald beard=full haircolor=#7a5a4a skin=light glasses outfit=suit color=#5a6a4f color2=#c9742f voice=posh
+
+## living_room evening neutral
+@ you x=640 stand confused | grandma farright sit happy
+> Every evening after school, your grandma makes you tea. {cam wide}
+> She teaches you how to pour it. {grandma point; you reach}
+grandma: Hold the pot with your wrist straight. Breathe out as you pour. {neutral}
+you: Grandma, it is just tea. {annoyed shrug}
+grandma: Everything is tea. {smug}
+> You roll your eyes, because grandmas always say weird things. {you facepalm}
+> What you do not know is that she has been timing your breaths for ten years. {cam close grandma; sfx heartbeat}
+
+## kitchen morning playful
+@ mom farleft stand neutral | you x=740 stand tired
+> Monday morning, your mother makes you pack your bag. {cam medium}
+mom: Did you do your homework? {hips}
+you: Yes. {tired shrug}
+mom: Did you pack your lunch? {hips}
+you: Yes. {tired shrug}
+mom: Did your grandma teach you anything useful yet? {hips}
+you: She taught me how to sit still for one hour. {confused}
+mom: One hour? {shocked}
+you: And how to walk without stepping on leaves. {annoyed}
+> Your mother stares at you for a long second. {mom scared; cam close mom; pause .6}
+mom: Your grandma is a very... careful woman. {fake happy; sfx ding}
+
+## school_yard day tense
+@ you center stand neutral | bully farleft stand smug | rex farright stand scared
+> At school, a kid named Marcus has decided to make your life hard. {cam wide; show number "ROUND 4"}
+> He has been pushing you for weeks, and you have been doing nothing. {bully walk 940}
+bully: Lunch money. Now. {angry point}
+you: I do not have any. {neutral}
+bully: Then I take your bag. {smug reach}
+> Marcus grabs your backpack. {bully reach; fx impact; sfx boom}
+> Your hands move before your brain catches up. {cam close you; fx speed}
+> You twist, step, and the bully is suddenly on the floor. {bully slump; sfx slap; fx impact}
+rex: Bro! {shocked cheer}
+bully: What was that? {scared sit}
+you: I... I do not know. {shocked pointself; cam close you}
+
+## classroom day tense
+@ mrsharp farleft stand angry | you x=960 sit scared
+> The principal, Mr. Sharp, calls you in. {cam medium}
+mrsharp: Who taught you to fight like that? {angry hips}
+you: Nobody! {scared shrug}
+mrsharp: Nobody does not throw a fourteen-year-old boy five feet in the air. {angry point; fx shake}
+you: Maybe... my grandma? {confused pointself}
+mrsharp: Your grandma. {annoyed}
+you: She taught me how to pour tea. {sad shrug; pause .4}
+> Mr. Sharp sits down very slowly. {mrsharp tired sit; cam close mrsharp}
+mrsharp: What... is your grandmother's name? {scared; sfx heartbeat}
+you: Nana. Nana Mei. {neutral}
+> Mr. Sharp closes his eyes. {mrsharp shocked sleep; sfx riser}
+
+## living_room evening mystery
+@ you farleft stand determined | grandma farright sit happy
+> You go home. You stand in front of your grandma. {cam medium}
+you: Who are you, really? {angry point; fx impact}
+grandma: I am your grandma. {happy}
+you: Mr. Sharp knew your name. {determined}
+grandma: Mr. Sharp was my student. {smug happy; sfx ding; cam close grandma}
+you: WHAT? {shocked; fx exclaim; sfx boom}
+grandma: Sit. Pour the tea. We will talk. {neutral point}
+> Your hands shake. {you scared}
+> You pour the tea. Your wrist stays straight. Your breath flows out. {cam close you}
+> Perfect form. {fx sparkle; sfx ding}
+
+## living_room evening neutral
+@ you center sit neutral | grandma x=1160 sit proud
+> She shows you an old photograph. {show photo "grandma mrsharp 1972"; cam close}
+> Your grandma, forty years ago, teaching a young Mr. Sharp. {grandma proud}
+grandma: Ten years ago, I saw it in your eyes. You were ready. {neutral}
+grandma: Every day I have taught you. Every tea. Every step. Every breath. {happy; sfx heartbeat}
+grandma: You are already a master. You just did not know yet. {proud}
+you: But why me? {confused}
+grandma: Because someone is coming. And you need to be ready. {smug; pause .5; fx dark}
+
+## street night mystery
+@ you center stand determined
+> That night, you walk home a different way. {cam wide; sfx step}
+> You step around the leaves. You breathe slow. {cam close you}
+> And in the dark, you happy. {you smug; fx sparkle; sfx ding}
+> Because for the first time, you know exactly who you are. {cam close you; fx glow; pause .6}
+
