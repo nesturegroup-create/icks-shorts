@@ -1,0 +1,93 @@
+Siege of Tyre — 332 BC
+2-minute silent 3D test (voice to be added by user)
+Narrator: calm, measured, deeper male voice. Pace ~ 145 words per minute.
+Total ~ 285 words / 118 seconds.
+
+===== SECTION 1 — HOOK  (0:00 — 0:22) =====
+
+[calm, low]
+Alexander the Great has conquered half the known world.
+[pause]
+Now one tiny island stops him.
+[tense]
+Its name is TYRE.
+Its walls rise fifty metres straight out of the sea.
+And its people laugh at him from the ramparts.
+
+[slow]
+Alexander looks at the water between them... and makes a choice nobody has ever made before.
+He will not sail across. He will not sail around.
+[firm]
+He will walk.
+
+
+===== SECTION 2 — THE DECISION  (0:22 — 0:48) =====
+
+[storytelling, matter-of-fact]
+Three thirty-two B C. One kilometre of open ocean.
+Alexander orders his engineers to tear down the old mainland city of Tyre.
+[measured]
+Every stone. Every wooden beam. Every cedar from the forests of Lebanon.
+[slower]
+And drop it all... into the sea.
+
+Day by day, a road begins to rise out of the water.
+A CAUSEWAY. A bridge made of a city.
+
+
+===== SECTION 3 — THE ENEMY STRIKES  (0:48 — 1:14) =====
+
+[quiet]
+The Tyrians watch from their walls. At first, they laugh.
+
+[building]
+Then they send fire ships.
+Warships packed with tar and sulphur... rammed into the causeway at full speed.
+
+[harsh]
+Flames leap thirty metres high.
+Wooden siege towers collapse into the sea.
+[pause]
+Seven months of work... gone in a single afternoon.
+
+
+===== SECTION 4 — THE RESPONSE  (1:14 — 1:38) =====
+
+[calm, resolved]
+Alexander does not stop.
+He does not shout. He does not retreat.
+
+[measured]
+He widens the causeway. Doubles the men.
+He builds new towers — iron banded, stone footed — and he lines the flanks with his own navy, finally brought up from Sidon.
+
+[deliberate]
+This time the causeway does not stop at the walls.
+It becomes the RAMP his army climbs to take the city.
+
+
+===== SECTION 5 — ENDING  (1:38 — 1:58) =====
+
+[quiet, reflective]
+After seven months of siege... Tyre falls.
+
+[slower]
+And Alexander's causeway is still there today.
+[pause]
+A road through the sea, built in anger...
+that turned an island into a peninsula — forever.
+
+
+===== CAPTION HINTS (optional) =====
+0:08   "TYRE — 332 BC"
+0:24   "1 km of open ocean"
+0:32   "Every cedar from Lebanon"
+0:52   "Fire ships"
+1:14   "Alexander does not stop"
+1:42   "Tyre falls"
+
+===== NOTES FOR USER =====
+- Voice should be calm, documentary-style. Think Dan Carlin / David Attenborough. Not shouty.
+- Leave ~1 second of silence between sections for the picture to breathe.
+- Keep uppercase words slightly stressed.
+- Target MP3 at 44.1kHz, 192kbps or higher. Save as voice.mp3 in this folder.
