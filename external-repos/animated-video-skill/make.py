@@ -6,11 +6,29 @@
   python make.py --story my_story.txt --preview 40        first 40 seconds only
   python make.py --story my_story.txt --check             word count, length estimate and mistakes, no render
 """
-import argparse, json, os, re, sys, time, wave
+import argparse, json, os, re, subprocess, sys, time, wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf8')
+
+
+def _ensure_libegl():
+    """Install libEGL on Linux if skia-python can't find it. GitHub Actions runners have passwordless sudo."""
+    if sys.platform != 'linux': return
+    import ctypes.util
+    if ctypes.util.find_library('EGL'): return
+    try:
+        print('[cloud-bootstrap] Installing libEGL system deps...', flush=True)
+        subprocess.run(['sudo', 'apt-get', 'install', '-y', '-qq',
+                        'libegl1', 'libglx0', 'libopengl0', 'libfontconfig1'],
+                       check=True, timeout=120)
+        print('[cloud-bootstrap] Done.', flush=True)
+    except Exception as e:
+        print(f'[cloud-bootstrap] warning: {e}', flush=True)
+
+
+_ensure_libegl()
 
 
 def stamp(t): return '%02d:%02d:%02d,%03d' % (t // 3600, t % 3600 // 60, t % 60, t % 1 * 1000)
