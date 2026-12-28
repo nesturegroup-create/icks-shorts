@@ -1,48 +1,44 @@
 /*
-  ALESIA 10-SEC CINEMATIC CLIP
-  Built using the three.js Cinematic Skill for Agents pattern (michaelheina):
-    - Shots as { name, dur, fov, dof, cam(u, ctx) } with u = 0..1 in-shot
-    - Everything = pure function of trailer time (seekable, deterministic)
-    - Film-lens post chain: RenderPass -> UnrealBloom -> Film -> Output
-    - Golden-hour sun with transmittance-derived colour
-    - 21:9 picture inside 16:9 stage (for shorts we use full 16:9)
-  Characters: Gemini-generated Gaul warrior sheets as billboard sprites
-  Scene: timber palisade + Alesia hill + grass field
+  ALESIA 10-SEC CINEMATIC CLIP — real rigged 3D characters
+  Fixes the flat-billboard mistake: now uses Soldier.glb (CC0 rigged skinned mesh)
+  with baked walk/run/idle animations, cloned via SkeletonUtils.clone and driven by
+  AnimationMixer.setTime(f/fps) — deterministic, per the cinematic-skill pattern.
+  Characters MOVE (legs step, body rotates in 3D) — not slid as flat planes.
 */
 import * as THREE from './lib/three.module.js';
+import { GLTFLoader } from './lib/GLTFLoader.js';
+import { clone as skelClone } from './lib/SkeletonUtils.js';
 import { EffectComposer } from './lib/EffectComposer.js';
 import { RenderPass } from './lib/RenderPass.js';
 import { UnrealBloomPass } from './lib/UnrealBloomPass.js';
 import { FilmPass } from './lib/FilmPass.js';
 import { OutputPass } from './lib/OutputPass.js';
 
-const W = 1920, H = 1080, FPS = 30, TOTAL = 300;   // 10 sec
+const W = 1920, H = 1080, FPS = 30, TOTAL = 300;
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.NoToneMapping;   // tonemapping done in post chain
+renderer.toneMapping = THREE.NoToneMapping;
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(35.6, W / H, 0.5, 6000);
 
-/* ---------- tiny helpers ---------- */
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const lerp = (a, b, t) => a + (b - a) * t;
 const lerpV = (a, b, t) => V3(lerp(a.x, b.x, t), lerp(a.y, b.y, t), lerp(a.z, b.z, t));
 const ease = (u) => u * u * (3 - 2 * u);
-const smoothstep = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const rng = (seed) => { let s = seed || 1; return () => { s = Math.imul(s ^ (s >>> 15), 1 | s); s ^= s + Math.imul(s ^ (s >>> 7), 61 | s); return ((s ^ (s >>> 14)) >>> 0) / 4294967296; }; };
 
-/* ---------- SKY — procedural atmospheric gradient ---------- */
+/* ---------- SKY ---------- */
 const skyUniforms = {
   topColor: { value: new THREE.Color(0x5a8ac8) },
   horColor: { value: new THREE.Color(0xd8b878) },
-  sunDir: { value: new THREE.Vector3(0.4, 0.3, 0.85).normalize() },
-  sunCol: { value: new THREE.Color(0xffc088) },
+  sunDir:   { value: new THREE.Vector3(0.4, 0.3, 0.85).normalize() },
+  sunCol:   { value: new THREE.Color(0xffc088) },
 };
 const sky = new THREE.Mesh(
   new THREE.SphereGeometry(3000, 32, 16),
@@ -63,15 +59,18 @@ const sky = new THREE.Mesh(
 );
 scene.add(sky);
 
-/* ---------- LIGHTING (golden hour, cinematic skill §1) ---------- */
-// Sun elevation 13 deg, transmittance colour ~(1, 0.76, 0.47)
+/* ---------- LIGHTING (golden hour, 13° elev) ---------- */
 const SUN_EL = 13 * Math.PI / 180;
-const SUN_AZ = 220 * Math.PI / 180;   // behind-left of hero
-const sunDirVec = new THREE.Vector3(Math.cos(SUN_EL) * Math.cos(SUN_AZ), Math.sin(SUN_EL), Math.cos(SUN_EL) * Math.sin(SUN_AZ)).normalize();
+const SUN_AZ = 220 * Math.PI / 180;
+const sunDirVec = new THREE.Vector3(
+  Math.cos(SUN_EL) * Math.cos(SUN_AZ),
+  Math.sin(SUN_EL),
+  Math.cos(SUN_EL) * Math.sin(SUN_AZ)
+).normalize();
 skyUniforms.sunDir.value.copy(sunDirVec);
 
 scene.add(new THREE.HemisphereLight(0xb8c8d8, 0x5a4830, 0.55));
-const sun = new THREE.DirectionalLight(0xffc088, 2.2);   // warm low sun
+const sun = new THREE.DirectionalLight(0xffc088, 2.2);
 sun.position.copy(sunDirVec).multiplyScalar(200);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
@@ -81,7 +80,6 @@ sun.shadow.camera.near = 1; sun.shadow.camera.far = 600;
 sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.05;
 scene.add(sun); scene.add(sun.target);
 
-// Atmospheric haze colour away from the sun
 scene.fog = new THREE.Fog(0x9db3bf, 280, 2400);
 
 /* ---------- MATERIALS ---------- */
@@ -101,11 +99,11 @@ const grassTex = (() => {
 })();
 const M = {
   grass: new THREE.MeshStandardMaterial({ map: grassTex, roughness: 1.0 }),
-  wood: new THREE.MeshStandardMaterial({ color: 0x6a4428, roughness: 0.85 }),
+  wood:  new THREE.MeshStandardMaterial({ color: 0x6a4428, roughness: 0.85 }),
   thatch: new THREE.MeshStandardMaterial({ color: 0x8a6a2e, roughness: 0.95 }),
 };
 
-/* ---------- GROUND with gentle undulation ---------- */
+/* ---------- GROUND ---------- */
 const groundG = new THREE.PlaneGeometry(4500, 4500, 100, 100);
 const posA = groundG.attributes.position;
 for (let i = 0; i < posA.count; i++) {
@@ -117,7 +115,7 @@ ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
 
-/* ---------- ALESIA HILL + village huts ---------- */
+/* ---------- ALESIA HILL + huts ---------- */
 const HILL_R = 100, HILL_H = 30;
 const hill = new THREE.Mesh(new THREE.CylinderGeometry(HILL_R * 0.85, HILL_R, HILL_H, 32), M.grass);
 hill.position.set(0, HILL_H / 2, 0);
@@ -138,7 +136,7 @@ scene.add(hill);
   }
 }
 
-/* ---------- INSTANCED PALISADE + towers ---------- */
+/* ---------- PALISADE RINGS (instanced) ---------- */
 function buildPalisade(radius, segments = 120, towerEvery = 15) {
   const g = new THREE.Group();
   const stakeGeo = new THREE.CylinderGeometry(0.5, 0.5, 6, 6); stakeGeo.translate(0, 3, 0);
@@ -175,53 +173,7 @@ const INNER_R = 150, OUTER_R = 230;
 scene.add(buildPalisade(INNER_R, 140, 20));
 scene.add(buildPalisade(OUTER_R, 200, 25));
 
-/* ---------- CHARACTER BILLBOARDS from Gemini sheets ---------- */
-const texLoader = new THREE.TextureLoader();
-const CHAR = {
-  walk: texLoader.load('./image_1.png'),
-  idle: texLoader.load('./image_4.png'),
-  run:  texLoader.load('./image_5.png'),
-  back: texLoader.load('./image_6.png'),
-};
-Object.values(CHAR).forEach(t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; });
-
-function makeCharSprite(tex, scale = 1) {
-  const geo = new THREE.PlaneGeometry(6, 8);
-  const mat = new THREE.MeshStandardMaterial({
-    map: tex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 1.0
-  });
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.scale.setScalar(scale);
-  mesh.castShadow = true;
-  return mesh;
-}
-
-// Gaul army advancing on the east side (march toward Alesia)
-const gaulArmy = [];
-{
-  const r = rng(101);
-  for (let i = 0; i < 24; i++) {
-    const useRun = r() > 0.7;
-    const tex = useRun ? CHAR.run : CHAR.walk;
-    const scale = 1.7 + r() * 0.35;
-    const s = makeCharSprite(tex, scale);
-    const x = 280 + r() * 90;
-    const z = -100 + i * 10 + (r() - 0.5) * 6;
-    s.position.set(x, 4 * scale / 2, z);
-    s.userData.baseX = x; s.userData.baseZ = z;
-    s.userData.phase = r() * 6.28;
-    s.userData.scale = scale;
-    s.userData.speed = 8 + r() * 4;
-    gaulArmy.push(s);
-    scene.add(s);
-  }
-}
-// Hero running forward (image_5)
-const hero = makeCharSprite(CHAR.run, 2.6);
-hero.position.set(260, 10.4, 0);
-scene.add(hero);
-
-/* ---------- CAPTION — ornate red parchment style (Imperith look) ---------- */
+/* ---------- CAPTION — Imperith-style red parchment ---------- */
 function makeCaption() {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 220;
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
@@ -232,47 +184,34 @@ function makeCaption() {
 }
 const caption = makeCaption();
 scene.add(caption.mesh);
-
 function drawCaption(line1, line2) {
   const c = caption.canvas, g = c.getContext('2d');
   g.clearRect(0, 0, c.width, c.height);
-  // red parchment card
   const x0 = 200, y0 = 30, w = 624, h = 160;
-  g.save();
-  // outer gold border
   g.fillStyle = '#c89830'; g.fillRect(x0 - 6, y0 - 6, w + 12, h + 12);
-  // red parchment body
   const grd = g.createLinearGradient(x0, y0, x0, y0 + h);
   grd.addColorStop(0, '#8a1a18'); grd.addColorStop(0.5, '#6a1210'); grd.addColorStop(1, '#4a0a08');
   g.fillStyle = grd; g.fillRect(x0, y0, w, h);
-  // inner thin gold border
   g.strokeStyle = '#d4a848'; g.lineWidth = 2;
   g.strokeRect(x0 + 8, y0 + 8, w - 16, h - 16);
-  // decorative flourishes (left/right small V)
-  g.strokeStyle = '#d4a848'; g.lineWidth = 2;
   g.beginPath(); g.moveTo(x0 + 24, y0 + 80); g.lineTo(x0 + 48, y0 + 80); g.stroke();
   g.beginPath(); g.moveTo(x0 + w - 48, y0 + 80); g.lineTo(x0 + w - 24, y0 + 80); g.stroke();
-  // text
   g.fillStyle = '#f0e0a8';
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  if (line1) { g.font = '400 24px "Cinzel", "Trajan Pro", serif'; g.fillText(line1, x0 + w / 2, y0 + 55); }
-  if (line2) { g.font = 'bold 54px "Cinzel", "Trajan Pro", serif'; g.fillText(line2, x0 + w / 2, y0 + 110); }
-  g.restore();
+  if (line1) { g.font = '400 24px "Cinzel", serif'; g.fillText(line1, x0 + w / 2, y0 + 55); }
+  if (line2) { g.font = 'bold 54px "Cinzel", serif'; g.fillText(line2, x0 + w / 2, y0 + 110); }
   caption.tex.needsUpdate = true;
 }
-
 function placeCaption(l1, l2) {
   if (!l1 && !l2) { caption.mesh.visible = false; return; }
   drawCaption(l1, l2);
   caption.mesh.visible = true;
-  // position in TOP-LEFT of frame (Imperith style)
   const dir = new THREE.Vector3();
   camera.getWorldDirection(dir);
   const fwd = camera.position.clone().add(dir.multiplyScalar(5));
   caption.mesh.position.copy(fwd);
   caption.mesh.quaternion.copy(camera.quaternion);
   caption.mesh.scale.set(2.8, 2.8, 2.8);
-  // shift up-left
   const left = new THREE.Vector3(-1, 0, 0).applyQuaternion(camera.quaternion);
   const up = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
   caption.mesh.position.add(left.multiplyScalar(1.3));
@@ -280,99 +219,182 @@ function placeCaption(l1, l2) {
 }
 
 /* =========================================================
-   SHOTS (cinematic skill pattern)
-   { name, dur, fov, dof, cam(u, ctx) } where u = 0..1 in-shot
+   REAL 3D RIGGED CHARACTERS (Soldier.glb — CC0 skinned mesh)
+   Loaded async, then cloned with SkeletonUtils.clone.
+   Each clone gets its own AnimationMixer.
+   Walk animation driven by mixer.setTime(T + offset) — DETERMINISTIC,
+   proper leg stepping + body rotation in 3D.
    ========================================================= */
+
+let baseSoldier = null;
+let walkClip = null, runClip = null, idleClip = null;
+const soldiers = [];   // { mesh, mixer, action, baseA, baseDist, speed, offset }
+const SOLDIER_SCALE = 2.6;   // scale up to be visible at distance
+
+const loader = new GLTFLoader();
+loader.load('./soldier.glb', (gltf) => {
+  console.log('GLB loaded. Animations:', gltf.animations.map(a => a.name).join(','));
+  baseSoldier = gltf.scene;
+  walkClip  = gltf.animations.find(a => /walk/i.test(a.name));
+  runClip   = gltf.animations.find(a => /run/i.test(a.name));
+  idleClip  = gltf.animations.find(a => /idle/i.test(a.name));
+
+  // Re-colour to a warm-toned ancient look (less modern)
+  baseSoldier.traverse(o => {
+    if (o.isMesh) {
+      o.castShadow = true; o.receiveShadow = true;
+      if (o.material) {
+        const m = o.material.clone();
+        // Warm desaturated colour — reads as leather/bronze from distance
+        if (m.color) m.color.setRGB(0.42, 0.32, 0.22);
+        m.roughness = 0.85;
+        if ('metalness' in m) m.metalness = 0.15;
+        o.material = m;
+      }
+    }
+  });
+
+  // Large formation of Gauls advancing toward the palisade from the EAST
+  // Arranged in a wedge, all walking westward (toward -X)
+  const r = rng(101);
+  const N = 36;
+  for (let i = 0; i < N; i++) {
+    const inst = skelClone(baseSoldier);
+    inst.traverse(o => {
+      if (o.isMesh && o.material) {
+        // Slight per-soldier colour variation
+        const m = o.material.clone();
+        const tint = 0.85 + r() * 0.25;
+        if (m.color) m.color.multiplyScalar(tint);
+        o.material = m;
+      }
+    });
+
+    // wedge formation: rows and cols, east side of the fortification
+    const row = Math.floor(i / 6);
+    const col = i % 6;
+    const baseX = 320 + row * 12 + (r() - 0.5) * 4;
+    const baseZ = -40 + (col - 2.5) * 10 + (r() - 0.5) * 4;
+
+    inst.position.set(baseX, 0, baseZ);
+    inst.scale.setScalar(SOLDIER_SCALE);
+    // facing west — toward -X direction (toward Alesia)
+    inst.rotation.y = -Math.PI / 2;
+
+    const mixer = new THREE.AnimationMixer(inst);
+    const clip = (i % 7 === 0 && runClip) ? runClip : walkClip;
+    const action = mixer.clipAction(clip);
+    action.play();
+
+    soldiers.push({
+      mesh: inst,
+      mixer,
+      action,
+      offset: r() * clip.duration,       // phase variation so they aren't in-sync
+      baseX, baseZ,
+      speed: 3 + r() * 1.5,              // march speed (units per sec)
+      isRunning: clip === runClip,
+    });
+    scene.add(inst);
+  }
+
+  // Hero (slightly larger, running pose, forward of the formation)
+  const hero = skelClone(baseSoldier);
+  hero.traverse(o => {
+    if (o.isMesh && o.material) {
+      const m = o.material.clone();
+      if (m.color) m.color.setRGB(0.55, 0.35, 0.18);   // more reddish — commander
+      o.material = m;
+    }
+  });
+  hero.position.set(290, 0, 0);
+  hero.scale.setScalar(SOLDIER_SCALE * 1.15);
+  hero.rotation.y = -Math.PI / 2;
+  const heroMix = new THREE.AnimationMixer(hero);
+  const heroClip = runClip || walkClip;
+  const heroAct = heroMix.clipAction(heroClip);
+  heroAct.play();
+  soldiers.push({ mesh: hero, mixer: heroMix, action: heroAct, offset: 0, baseX: 290, baseZ: 0, speed: 6, isRunning: true, isHero: true });
+  scene.add(hero);
+
+  console.log('Soldiers placed:', soldiers.length);
+  window.ready = true;
+}, undefined, (err) => {
+  console.log('GLB load err:', err);
+  window.err = String(err);
+});
+
+/* ---------- SHOTS ---------- */
 const SHOTS = [
-  // 1. Opening wide (0-4s): side tracking shot of Gaul formation marching toward Alesia
-  // "Film battle lines from the side" (SKILL §9)
+  // 1. Side wide — tracking along the army as they march
   { name: 'wide', dur: 4, fov: 32, cam: (u) => {
-      // side shot moving along the army, slow push
-      const ax = 380 + u * 20, ay = 12 + u * 2, az = -30 + u * 20;
-      return { pos: V3(ax, ay, az), look: V3(260, 8, 20) };
+      const camX = 390 + u * 5, camY = 10, camZ = -30 + u * 20;
+      return { pos: V3(camX, camY, camZ), look: V3(280, 7, 10) };
     } },
-  // 2. Hero close-up (4-7s): slow push-in on running Gaul warrior
-  { name: 'hero', dur: 3, fov: 35, cam: (u) => {
-      // low angle close pushing in
-      const px = 230 - u * 6, py = 9, pz = 40 - u * 8;
-      return { pos: V3(px, py, pz), look: V3(260, 9, 0) };
+  // 2. Hero close-up — push-in on the hero running
+  { name: 'hero', dur: 3, fov: 38, cam: (u) => {
+      // hero advances westward too, so track him; camera on his right-rear
+      const tSec = 4 + u * 3;
+      const heroX = 290 - tSec * 6;
+      const px = heroX + 18 - u * 4, py = 7, pz = 14 - u * 2;
+      return { pos: V3(px, py, pz), look: V3(heroX - 2, 7, 0) };
     } },
-  // 3. Aerial reveal (7-10s): dramatic pullback to show the full concentric Alesia layout
-  { name: 'aerial', dur: 3, fov: lerp.bind(null, 42, 55), cam: (u) => {
-      const p0 = V3(100, 60, 300), p1 = V3(200, 350, 500);
-      const pos = lerpV(p0, p1, ease(u));
-      return { pos, look: V3(0, 15, 0) };
+  // 3. Aerial pullback
+  { name: 'aerial', dur: 3, fov: 50, cam: (u) => {
+      const p0 = V3(60, 60, 280), p1 = V3(180, 320, 440);
+      return { pos: lerpV(p0, p1, ease(u)), look: V3(0, 15, 0) };
     } },
 ];
-// compute cumulative start times (skill pattern)
 { let t = 0; for (const s of SHOTS) { s.t0 = t; t += s.dur; } }
-const LENGTH = SHOTS.reduce((a, s) => a + s.dur, 0);   // 10 sec
-
 function shotAt(T) {
-  for (const s of SHOTS) if (T >= s.t0 && T < s.t0 + s.dur) {
-    return { shot: s, u: (T - s.t0) / s.dur };
-  }
-  const last = SHOTS[SHOTS.length - 1];
-  return { shot: last, u: 1 };
+  for (const s of SHOTS) if (T >= s.t0 && T < s.t0 + s.dur) return { shot: s, u: (T - s.t0) / s.dur };
+  const last = SHOTS[SHOTS.length - 1]; return { shot: last, u: 1 };
 }
 
-/* ---------- POST-PROCESSING CHAIN (cinematic skill §3) ----------
-   Simplified from the full skill chain:
-   RenderPass -> UnrealBloomPass -> FilmPass (grain + scanline) -> OutputPass
-*/
+/* ---------- POST-PROCESSING CHAIN ---------- */
 const composer = new EffectComposer(renderer);
-const renderPass = new RenderPass(scene, camera);
-composer.addPass(renderPass);
-const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.6, 0.6, 0.85);
-composer.addPass(bloom);
-const film = new FilmPass(0.25, false);  // intensity 0.25, no grayscale
-composer.addPass(film);
-const output = new OutputPass();
-composer.addPass(output);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.6, 0.6, 0.85));
+composer.addPass(new FilmPass(0.25, false));
+composer.addPass(new OutputPass());
 
-/* ---------- FRAME RENDER (pure function of trailer time T) ---------- */
+/* ---------- RENDER FRAME ---------- */
 window.renderFrame = (f) => {
+  if (!baseSoldier) return;
   const T = f / FPS;
   const { shot, u } = shotAt(T);
   const camState = shot.cam(u);
-
   camera.position.copy(camState.pos);
   camera.lookAt(camState.look);
-  camera.fov = typeof shot.fov === 'function' ? shot.fov(u) : shot.fov;
+  camera.fov = shot.fov;
   camera.updateProjectionMatrix();
 
-  // slight operator hand (SKILL §9): tremor ±5cm, roll ±0.2 deg
-  const hand = 0.3;   // overall hand weight
+  // Operator hand (SKILL §9)
+  const hand = 0.3;
   camera.position.x += Math.sin(T * 1.7) * 0.05 * hand;
   camera.position.y += Math.sin(T * 1.3 + 1.0) * 0.04 * hand;
   camera.rotateZ(Math.sin(T * 0.9) * 0.0035 * hand);
 
-  // update gaul billboards (SkeletonUtils pattern — but these are sprites)
-  gaulArmy.forEach((s) => {
-    const advanced = T * s.userData.speed;
-    s.position.x = s.userData.baseX - advanced;
-    s.position.y = 4 * s.userData.scale / 2 + Math.abs(Math.sin(T * 6 + s.userData.phase)) * 0.4;
-    s.lookAt(camera.position.x, s.position.y, camera.position.z);
-    s.rotation.x = 0; s.rotation.z = 0;
-  });
-  hero.position.x = 260 - (T - 4) * 10;
-  hero.position.y = 10.4 + Math.abs(Math.sin(T * 8)) * 0.6;
-  hero.lookAt(camera.position.x, hero.position.y, camera.position.z);
-  hero.rotation.x = 0; hero.rotation.z = 0;
+  // Drive each soldier: animation mixer at deterministic time, and 3D forward motion
+  for (const s of soldiers) {
+    s.mixer.setTime(T + s.offset);   // walks with real leg stepping — deterministic
+    // move forward (west, -X direction) with time
+    const advanced = T * s.speed;
+    s.mesh.position.x = s.baseX - advanced;
+    s.mesh.position.z = s.baseZ;
+    // facing west (already set at construction); no billboard — true 3D
+  }
 
-  // caption schedule
+  // Captions
   if (shot.name === 'wide' && u > 0.2) placeCaption('AD 52', 'GAUL');
   else if (shot.name === 'hero' && u > 0.1) placeCaption('250,000', 'ATTACKING');
   else if (shot.name === 'aerial' && u > 0.1) placeCaption('ALESIA', '80,000 TRAPPED');
   else placeCaption(null, null);
 
   sky.position.copy(camera.position);
-
-  // composer render (post chain)
   composer.render();
 };
 
 window.TOTAL = TOTAL;
 window.FPS = FPS;
-window.ready = true;
-console.log('Alesia cinematic clip: shots=' + SHOTS.length + ' length=' + LENGTH + 's');
+console.log('Alesia cinematic clip: shots=' + SHOTS.length);
