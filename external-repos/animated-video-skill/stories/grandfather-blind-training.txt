@@ -1,0 +1,321 @@
+﻿title: What If Your Blind GRANDFATHER Had Been Secretly Preparing You To SEE In The DARK?
+alt: Your Grandfather Taught You To Live Without Your EYES | He Was Blind. You Were His Weapon. | The Night The Lights Went Out And You Were READY
+thumb: SEE IN THE DARK | you determined | stage night | grandpa proud
+lang: en
+cast:
+you = teen boy hair=messy haircolor=#2b2238 skin=tan outfit=hoodie color=#2c8f7b color2=#f4ead2 voice=boy
+grandpa = old man hair=bald beard=full haircolor=#e4dfec skin=tan glasses outfit=shirt color=#8a5fb0 voice=grandpa
+mom = woman hair=bun haircolor=#4a2f22 skin=light outfit=shirt color=#c9446b voice=woman
+mia = kid girl hair=pigtails haircolor=#5a2f2a skin=light outfit=tee color=#8b62b5 voice=kid
+marcus = teen boy hair=spiky haircolor=#231a2e skin=light outfit=hoodie color=#2a2a40 voice=man2
+maya = teen girl hair=ponytail haircolor=#5a2f2a skin=light outfit=dress color=#c9446b voice=girl
+teacher = man hair=bald beard=full haircolor=#7a5a4a skin=light glasses outfit=suit color=#5a6a4f voice=posh
+
+## stage night epic
+@ you center stand determined
+> The power dies. The whole hall goes black. {cam wide; sfx boom; fx dark}
+> Through the smoke, a child is screaming for help. {show sign "CHILD SCREAMING"; sfx crowd; fx impact}
+> Hundreds of guests. Not one can see their own hands. {cam close you}
+> But you step forward into the black. {you walk 540}
+> Calm. {you neutral; pause .4}
+> Because you have lived in the dark your whole life. {cam close you; fx dark}
+> Your grandfather is blind. {show photo "grandpa 1972"}
+> And for as long as you can remember, he has taught you to see without your eyes. {cam close you; sfx heartbeat}
+> You just never knew the games were training. {cam close you; pause .5}
+> For tonight. {fx impact; sfx boom}
+
+## living_room evening calm
+@ grandpa farleft stand neutral | you x=1200 lie happy
+> It started before you could walk. {cam medium}
+> In the dark of his room, he would rattle a set of keys. {show key "KEYS"; sfx ring}
+> He would ask you to crawl toward the sound. {grandpa point}
+> When you reached them, he moved them. {cam close you}
+> And slowly, you learned your ears could find what your eyes could not. {you happy; sfx ding; fx sparkle}
+
+## kitchen evening calm
+@ grandpa farleft stand neutral | you x=1200 sit confused
+> By three, the game changed. {cam medium}
+> He would drop a spoon from the table. {show food "spoon"; grandpa hold}
+> You had to say the exact moment it hit the floor. {you think}
+> At first, you guessed. You were always wrong. {you facepalm; sfx fail}
+> Then one evening, you heard it. {pause .4; sfx ring}
+> The tiny turn of metal in the air. {cam close you}
+> You clapped the exact moment it landed. {you cheer; sfx ding; fx sparkle}
+> He did not praise you. {grandpa neutral}
+> He just dropped two spoons the next night. {show number "2"; grandpa smug; sfx boom}
+
+## hallway night tense
+@ you center stand determined
+> At five, he gave you the hallway. {cam wide; fx dark}
+> He switched off every light. {sfx door}
+> You had to reach the kitchen without touching a wall. {you walk 540}
+> The first week, you bruised both shoulders. {you scared; sfx slap; fx impact}
+> By the end of the month, you walked it straight. {you walk 1500}
+> Feeling the air turn cooler as the space opened near the door. {cam close you; fx sparkle; sfx whoosh}
+> You thought every child could do this. {you confused shrug}
+> So you told no one. {cam close you; pause .4}
+
+## classroom day playful
+@ teacher farleft stand neutral | you x=640 sit think | marcus x=1000 sit laugh | maya farright sit happy
+> At seven, school taught you the other half of the lesson. {cam wide; sfx step}
+> During a boring test, you closed your eyes. {you sleep}
+> And named each classmate by their footsteps. {cam close you; show sign "LUCAS"; sfx step; fx sparkle}
+> The boy beside you laughed. {marcus laugh}
+marcus: Freak. You talk to ghosts. {smug laugh}
+> You shrank in your seat. {you sad slump; fx dark}
+> So you stopped doing it in front of people. {cam close you}
+> You kept the skill a secret. {you scared; pause .4}
+
+## kitchen evening calm
+@ grandpa farleft stand neutral | you x=1200 stand think
+> At home, your grandfather pushed harder. {cam medium}
+> He poured water into a glass in the dark. {show sign "DARK"; sfx pop}
+> He told you to shout STOP the exact second it reached the top. {grandpa point}
+> You learned that water changes its voice as the glass fills. {show sign "LISTEN"; sfx ring}
+> Climbing higher the closer it gets to spilling. {cam close you; fx sparkle}
+> He taught you to catch a dropped ball by the sound. {sfx whoosh; you reach; sfx pop}
+> He taught you to know who entered a room by the smell. {show sign "SOAP RAIN BREAD"; you happy}
+> He taught you that a closing door pushes a small wave of air against your face. {sfx door; fx sparkle}
+> Every night, a new game. {show calendar "YEARS"}
+> Every game harder than the last. {cam close you; sfx heartbeat}
+
+## living_room evening sad
+@ grandpa farright sit tired | you x=640 sit confused
+> One winter night, you asked him straight out. {cam medium; sfx heartbeat}
+you: Why do we always play with the lights off? {confused shrug}
+> He went quiet. {grandpa neutral; pause .5}
+grandpa: Because one day. {sad neutral}
+grandpa: The lights will go out for real. {determined; cam close grandpa; sfx boom}
+> You laughed. {you laugh}
+> He did not. {grandpa sad}
+> And that was the first time the games felt like something more. {cam close you; fx dark; pause .4}
+
+## park day playful
+@ grandpa farleft stand neutral | you x=1200 stand think
+> At ten, the games left the house. {cam wide}
+> He would hide a small bell in the orchard. {show sign "FIND THE BELL"; sfx ring}
+> You went blindfolded. {you cover}
+> You learned to read the ground through your feet. {cam close; show sign "DRY LEAVES WET GRASS"}
+> You learned that trees push the wind sideways. {fx sparkle; sfx whoosh}
+> A wall throws your footsteps back a half second late. {sfx step; fx impact}
+> By twelve, you could cross the whole orchard blindfolded. {you walk 1500}
+> And tap the bell on the first try. {you point; sfx ding; fx sparkle}
+
+## school_hall day tense
+@ you center stand determined | marcus farleft stand smug
+> The village boys made it their game to trip you. {cam wide}
+marcus: Watch this. He is gonna fall. {smug laugh}
+> They stuck feet out in dark corridors. {marcus reach; fx shake}
+> They filmed you on their phones. {show phone "RECORDING"}
+> But you had stopped falling a long time ago. {you walk 1500}
+> You heard their shoes drag before they even tried. {cam close you; sfx step; fx sparkle}
+> They called it luck. {marcus confused shrug}
+> You let them. {cam close you}
+> A secret is safer when people think you are ordinary. {you neutral; pause .4}
+
+## bedroom night mystery
+@ grandpa farleft stand neutral | you x=1200 stand scared
+> At fourteen, your grandfather added fear to the training. {cam medium; fx dark}
+> He walked you into a pitch black cellar. {sfx door; sfx step}
+> One candle. Among a hundred empty jars. {show number "1 OF 100"}
+> Find it. {grandpa point}
+> The first time, you panicked. {you scared; fx shake; sfx heartbeat}
+> Your breathing went loud. {sfx heartbeat}
+> You could hear nothing over your own heart. {cam close you}
+> He tapped your shoulder. {grandpa reach}
+grandpa: Slow your breath. {neutral}
+grandpa: The dark is only loud if you are. {determined; cam close grandpa}
+> You breathed slower. {you think}
+> The room opened up again. {fx sparkle; sfx ding}
+> Every jar singing a different note as your hand passed. {show sign "NOTES"; sfx ring}
+> You found the candle. {you hold; show sign "FOUND"; fx glow}
+grandpa: One rule. Never use this to win a game. {determined point}
+grandpa: Use it to find people who cannot find themselves. {cam close grandpa; pause .5; sfx heartbeat}
+
+## living_room evening calm
+@ grandpa farleft stand tired | you x=1200 stand determined
+> At sixteen, you were faster in the dark than in the light. {cam medium}
+> You could pour the tea, find the door, and name a visitor before they knocked. {you happy; sfx knock}
+> But you still hid it. {you scared}
+> Because the one time you showed a girl at school, she backed away. {pause .3}
+maya: You are... strange. {scared}
+> So you promised yourself. {cam close you}
+> Never again in front of anyone. {you determined fist; fx dark}
+> You did not notice that your grandfather had started leaning on the walls. {cam close grandpa; grandpa tired; sfx heartbeat}
+
+
+## kitchen evening calm
+@ grandpa farleft stand neutral | you x=1200 stand think
+> At eight, he blindfolded you at dinner. {cam medium}
+> He put six bowls in front of you. {show number "6"}
+> One had rice. One had soup. One had bread. {show food "bowls"}
+> You had to say which was which without a touch. {cam close you}
+> You smelled rice first. {you happy; sfx ding}
+> Then soup. {you happy}
+> Then he laughed for the first time in years. {grandpa laugh; fx sparkle}
+grandpa: Your nose is faster than your eyes. {proud}
+> You did not know what he meant. {you confused}
+> You just liked making him laugh. {you happy; cam close you; sfx heartbeat}
+
+## school_hall day playful
+@ you center stand neutral | marcus farleft stand smug | maya farright stand happy
+> At nine, you tried to tell a girl at school you had a gift. {cam wide}
+you: I can hear things other people cannot. {neutral shrug}
+maya: Like what? {confused}
+you: I know when you are about to speak. {you point}
+> You closed your eyes. {you sleep}
+> She took a breath. {sfx pop}
+you: Now. {neutral}
+> She opened her mouth. {maya shocked}
+maya: How did you do that? {scared}
+you: Air moves when you breathe to speak. {you happy}
+maya: That is... creepy. {maya scared shrug}
+> She walked away. {maya walk 1500}
+> You never told anyone again. {you sad; cam close you; pause .4}
+
+## park day playful
+@ grandpa farleft stand neutral | you x=1200 stand determined
+> At eleven, he brought you to the river. {cam wide}
+> The water was loud. {sfx whoosh}
+> He threw three stones in different directions. {show number "3"; sfx pop}
+> You had to say which one hit the water first. {you think}
+> You pointed left. {you point}
+> He said, correct. {grandpa proud; fx sparkle; sfx ding}
+> You pointed right. {you point}
+> Correct. {grandpa proud; fx sparkle}
+> You pointed behind. {you point}
+> He was silent. {grandpa neutral; pause .4}
+grandpa: That one. {proud happy}
+grandpa: Took me two years to hear that one when I was your age. {smug}
+> For the first time, you smiled at the dark. {you happy; fx glow; cam close you}
+
+## living_room night mystery
+@ grandpa farright sit tired | you x=640 sit determined
+> At fifteen, he could no longer stand straight. {cam medium; fx dark}
+> He sat in his chair. {grandpa sit tired}
+> He said one phrase a night and asked you to repeat it. {grandpa tired}
+> Not the words. The sound shape. {show sign "SOUND SHAPE"; sfx heartbeat}
+grandpa: The night I was burned. {sad}
+grandpa: I was your age. {crying}
+grandpa: I was in a bakery. {show sign "BAKERY 1972"}
+> He went quiet. {pause .5}
+> He never told you more. {grandpa tired; cam close grandpa}
+> You did not push. {you sad; cam close you}
+> You just squeezed his hand. {sfx heartbeat; fx glow}
+
+
+
+## bedroom night calm
+@ you center sit think
+> At thirteen, you began to hear things no one else could. {cam medium; fx dark}
+> The ceiling fan clicking three times slower in the wet months. {show sign "FAN: 3 CLICKS"; sfx pop}
+> The pipes under the floor sighing when the neighbour turned a tap. {sfx buzz}
+> A moth on the lampshade, shuffling once every four seconds. {sfx pop; fx sparkle}
+> You stopped sleeping with the lights on. {you sleep; cam close you}
+> You stopped needing them at all. {fx dark; sfx heartbeat; pause .4}
+
+## street night tense
+@ you center stand determined
+> At fourteen, you walked home from school in a power cut. {cam wide; fx dark}
+> The whole street was black. {sfx thunder}
+> People stood frozen on the pavement. {sfx crowd}
+> You walked past them. {you walk 1500}
+> You reached your door in the dark. {sfx door}
+> You unlocked it on the first try. {sfx ding}
+> Your mother was waiting. {cam close you}
+mom: How did you walk home with no streetlights? {confused}
+you: I did not need them. {neutral shrug}
+> She stared at you for a long second. {mom scared; pause .5}
+mom: You are just like him. {sad; cam close mom; sfx heartbeat}
+> That was the first time you understood. {cam close you; fx glow}
+> Your grandfather had been shaping you. {show sign "SHAPED"; sfx ding}
+> Your whole life. {fx glow; pause .4}
+
+## living_room evening sad
+@ grandpa farright sit tired | you x=640 stand determined
+> At sixteen, the hospital letter came. {cam medium}
+> His heart was tired. {show letter "HEART: WEAK"}
+> He had six months. {show number "6 MONTHS"; sfx heartbeat}
+> You sat next to him. {you sit}
+you: Teach me faster. {determined}
+grandpa: There is nothing left to teach. {tired}
+grandpa: You already know everything I know. {proud}
+you: Then why do I still feel like a kid? {sad}
+grandpa: Because the test has not come yet. {neutral; cam close grandpa}
+grandpa: And when it does. {pause .4}
+grandpa: You will not feel like a kid any more. {determined; fx glow; sfx ding}
+> You did not understand what he meant. {you confused}
+> Six weeks later, you did. {cam close you; fx dark; sfx boom}
+
+
+## stage night epic
+@ you center stand determined
+> The coldest night of the year. {cam wide; fx dark}
+> The whole town packed into the old hall for a wedding. {show sign "WEDDING"; sfx crowd}
+> Your grandfather stayed home. {cam close you}
+> Too tired to come. {pause .3}
+> He told you to go. {sfx door}
+> You were halfway through the hall. {cam wide}
+> When the storm killed the power. {fx impact; sfx boom; sfx thunder}
+> Every light died at once. {fx dark}
+> Then a kicked-over heater caught fire. {show sign "FIRE"; fx red; sfx boom}
+> Laughter turned to screaming. {sfx crowd}
+> You closed your eyes. {you sleep}
+> You slowed your breath. {cam close you; sfx heartbeat}
+> And the dark went quiet. {fx sparkle}
+> You heard the fire breathing on the left. {show sign "FIRE LEFT"; sfx whoosh}
+> So you pulled people toward the right. {you reach; you walk 1500}
+> A hand. A sleeve. A child. {sfx step; sfx step; sfx step}
+> Then through the smoke, you heard it. {pause .4}
+> A small voice. Coughing. {sfx heartbeat}
+> In the back room. Where the fire was loudest. {fx red}
+> Everyone was running from that sound. {cam wide}
+> You were the only one who could run toward it. {cam close you; fx impact}
+> You remembered the rule. {pause .3}
+> Find the people who cannot find themselves. {cam close you; sfx heartbeat}
+> You crawled in. {you crouch; sfx step}
+> You followed the cough. {sfx heartbeat}
+> You found her under a table. {show sign "FOUND HER"; fx sparkle}
+> You carried her out by memory. {you hold; you walk 1500}
+> Counting the turns from childhood. {show number "4 TURNS"; fx glow}
+> You fell onto the cold grass. {you slump; sfx step}
+> The girl alive in your arms. {show sign "ALIVE"; fx sparkle; sfx ding}
+> The whole town went silent. {cam wide; pause .6}
+> Someone turned on a flashlight. {sfx pop; fx flash}
+> They pointed it at you. {cam close you}
+> Your eyes blinked hard against the sudden light. {you shocked}
+> For the first time all night, you could not see. {fx dark}
+> The child in your arms opened her eyes. {show sign "SHE LIVES"; fx sparkle}
+mia: Thank you. {happy}
+> That one word broke something inside your chest. {cam close you; sfx heartbeat}
+> You cried. {you crying}
+> Not because of the fire. {you sad}
+> Not because of the smoke. {you sad}
+> Because you finally understood what your grandfather had been doing. {cam close you; fx glow; pause .4}
+
+## living_room night sad
+@ grandpa farright stand proud | you x=640 stand tired
+> When you got home, your grandfather was waiting at the door. {cam medium}
+> He already knew. {grandpa neutral}
+> You finally asked him why. {you determined}
+you: Grandpa. Why did you really train me? {sad}
+> He went very quiet. {grandpa sad; pause .4}
+grandpa: I went blind in a fire like this one. {sad; fx dark; sfx heartbeat}
+grandpa: Trapped. Screaming. No one could reach me. {crying}
+grandpa: A boy my age walked into that smoke and carried me out. {show sign "1972"}
+grandpa: And I swore I would raise someone who could do the same. {cam close grandpa; fx sparkle}
+grandpa: I could not save myself. {sad}
+grandpa: So I made sure you could save everyone else. {determined; cam close grandpa; sfx heartbeat}
+> He slipped his little finger into your hand. {grandpa reach; cam close}
+> The way he did the day you were born. {show sign "DAY 1"; fx sparkle}
+> This time, he did not time you. {grandpa proud; fx glow; pause .5}
+> So tell me. {cam close you}
+> If the lights went out around you tonight. {fx dark; sfx heartbeat}
+> Would you panic? {cam close you; pause .3}
+> Or would you be the one who walks in. {you determined}
+> And brings everyone home? {cam close you; fx glow; sfx ding; pause .6}
+
+
+
+
+
